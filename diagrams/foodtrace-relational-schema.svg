@@ -1,0 +1,509 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2721" height="3992" viewBox="0 0 2721 3992">
+<rect width="2721" height="3992" fill="#fff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+<text x="70.0" y="52.0" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">FoodTrace — Relational Schema with Referential Integrity Constraints</text>
+<text x="70.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#111">Generated from the implemented Supabase PostgreSQL catalog · 21 relations · 204 attributes · 35 foreign keys</text>
+<polyline points="311.3,791.0 311.3,853.0 2349.4,853.0 2349.4,526.0 91.4,526.0 91.4,503.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="440.8,791.0 440.8,840.0 2375.4,840.0 2375.4,395.0 90.0,395.0 90.0,359.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="546.8,791.0 546.8,827.0 2466.4,827.0 2466.4,251.0 91.4,251.0 91.4,228.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="652.4,791.0 652.4,814.0 2206.4,814.0 2206.4,683.0 90.0,683.0 90.0,634.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="308.4,1131.0 308.4,1180.0 2297.4,1180.0 2297.4,1023.0 91.4,1023.0 91.4,1000.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="427.2,1131.0 427.2,1167.0 2440.4,1167.0 2440.4,670.0 106.0,670.0 106.0,634.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="1293.4,1131.0 1293.4,1154.0 2622.4,1154.0 2622.4,3377.0 90.0,3377.0 90.0,3250.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="119.9,1314.0 119.9,1350.0 2232.4,1350.0 2232.4,1206.0 90.0,1206.0 90.0,1131.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="256.2,1314.0 256.2,1337.0 2388.4,1337.0 2388.4,892.0 90.0,892.0 90.0,791.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="323.7,1458.0 323.7,1481.0 2310.4,1481.0 2310.4,1193.0 106.0,1193.0 106.0,1131.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="312.7,1654.0 312.7,1703.0 2505.4,1703.0 2505.4,879.0 106.0,879.0 106.0,791.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="476.0,1654.0 476.0,1690.0 2245.4,1690.0 2245.4,1546.0 90.0,1546.0 90.0,1458.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="1840.3,1654.0 1840.3,1677.0 2596.4,1677.0 2596.4,3364.0 106.0,3364.0 106.0,3250.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="182.7,1981.0 182.7,2017.0 2258.4,2017.0 2258.4,1873.0 90.0,1873.0 90.0,1824.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="329.4,1981.0 329.4,2004.0 2427.4,2004.0 2427.4,1533.0 106.0,1533.0 106.0,1458.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="406.2,2282.0 406.2,2318.0 2414.4,2318.0 2414.4,1860.0 106.0,1860.0 106.0,1824.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="565.1,2282.0 565.1,2305.0 2219.4,2305.0 2219.4,2174.0 90.0,2174.0 90.0,2138.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="133.0,2478.0 133.0,2514.0 2271.4,2514.0 2271.4,2370.0 90.0,2370.0 90.0,2282.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="272.9,2478.0 272.9,2501.0 2518.4,2501.0 2518.4,1520.0 122.0,1520.0 122.0,1458.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="133.0,2622.0 133.0,2645.0 2323.4,2645.0 2323.4,2357.0 106.0,2357.0 106.0,2282.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="179.6,2753.0 179.6,2802.0 2492.4,2802.0 2492.4,2030.0 91.4,2030.0 91.4,1981.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="617.4,2753.0 617.4,2789.0 2401.4,2789.0 2401.4,2344.0 122.0,2344.0 122.0,2282.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="924.3,2753.0 924.3,2776.0 2453.4,2776.0 2453.4,3338.0 122.0,3338.0 122.0,3250.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="780.2,2910.0 780.2,2985.0 2609.4,2985.0 2609.4,866.0 122.0,866.0 122.0,791.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="1010.0,2910.0 1010.0,2972.0 2570.4,2972.0 2570.4,1507.0 138.0,1507.0 138.0,1458.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="1216.4,2910.0 1216.4,2959.0 2479.4,2959.0 2479.4,2331.0 138.0,2331.0 138.0,2282.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="1391.6,2910.0 1391.6,2946.0 2544.4,2946.0 2544.4,1716.0 91.4,1716.0 91.4,1654.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="1749.1,2910.0 1749.1,2933.0 2362.4,2933.0 2362.4,3325.0 138.0,3325.0 138.0,3250.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="120.5,3106.0 120.5,3142.0 2284.4,3142.0 2284.4,2998.0 91.4,2998.0 91.4,2910.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="247.8,3106.0 247.8,3129.0 2583.4,3129.0 2583.4,1494.0 154.0,1494.0 154.0,1458.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="114.0,3250.0 114.0,3351.0 2336.4,3351.0 2336.4,3662.0 91.4,3662.0 91.4,3639.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="386.8,3250.0 386.8,3312.0 2648.4,3312.0 2648.4,382.0 106.0,382.0 106.0,359.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="506.2,3250.0 506.2,3299.0 2635.4,3299.0 2635.4,657.0 122.0,657.0 122.0,634.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="635.5,3250.0 635.5,3286.0 2557.4,3286.0 2557.4,1847.0 122.0,1847.0 122.0,1824.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<polyline points="765.3,3250.0 765.3,3273.0 2531.4,3273.0 2531.4,2161.0 106.0,2161.0 106.0,2138.0" fill="none" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="70.0" y="166.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">FARM</text>
+<rect x="70.0" y="184" width="42.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="91.4" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="84.0" y1="218.0" x2="98.8" y2="218.0" stroke="#111" stroke-width="1.6"/>
+<rect x="112.8" y="184" width="115.4" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="170.5" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">farm_code</text>
+<rect x="228.2" y="184" width="67.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="262.2" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">name</text>
+<rect x="296.1" y="184" width="126.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="359.5" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">owner_name</text>
+<rect x="422.9" y="184" width="82.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="463.9" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">village</text>
+<rect x="504.9" y="184" width="95.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="552.7" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">district</text>
+<rect x="600.5" y="184" width="75.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="638.3" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">state</text>
+<rect x="676.0" y="184" width="95.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="723.8" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">latitude</text>
+<rect x="771.7" y="184" width="105.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="824.2" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">longitude</text>
+<rect x="876.8" y="184" width="151.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="952.5" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">area_hectares</text>
+<rect x="1028.3" y="184" width="139.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1097.8" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">certification</text>
+<rect x="1167.3" y="184" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1228.8" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="297.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">SUPPLIER</text>
+<rect x="70.0" y="315" width="56.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="98.0" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="90.6" y1="349.0" x2="105.4" y2="349.0" stroke="#111" stroke-width="1.6"/>
+<rect x="126.0" y="315" width="143.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="197.6" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">supplier_code</text>
+<rect x="269.1" y="315" width="67.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="303.1" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">name</text>
+<rect x="337.0" y="315" width="71.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="372.7" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">gstin</text>
+<rect x="408.4" y="315" width="161.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="488.9" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">contact_person</text>
+<rect x="569.4" y="315" width="69.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="603.9" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">email</text>
+<rect x="638.4" y="315" width="75.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="676.1" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">phone</text>
+<rect x="713.9" y="315" width="61.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="744.8" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">city</text>
+<rect x="775.7" y="315" width="85.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="818.2" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">status</text>
+<rect x="860.7" y="315" width="142.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="931.7" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">onboarded_on</text>
+<rect x="1002.7" y="315" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1064.2" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="441.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">INGREDIENT</text>
+<rect x="70.0" y="459" width="42.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="91.4" y="481.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="84.0" y1="493.0" x2="98.8" y2="493.0" stroke="#111" stroke-width="1.6"/>
+<rect x="112.8" y="459" width="162.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="193.9" y="481.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">ingredient_code</text>
+<rect x="275.0" y="459" width="67.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="308.9" y="481.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">name</text>
+<rect x="342.9" y="459" width="104.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="394.9" y="481.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">category</text>
+<rect x="446.9" y="459" width="61.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="477.8" y="481.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">unit</text>
+<rect x="508.7" y="459" width="120.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="568.7" y="481.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">is_allergen</text>
+<rect x="628.6" y="459" width="143.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="700.2" y="481.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">allergen_note</text>
+<rect x="771.8" y="459" width="181.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="862.4" y="481.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">storage_condition</text>
+<rect x="952.9" y="459" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1014.4" y="481.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="572.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">FACTORY</text>
+<rect x="70.0" y="590" width="72.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="106.0" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="98.6" y1="624.0" x2="113.4" y2="624.0" stroke="#111" stroke-width="1.6"/>
+<rect x="142.0" y="590" width="142.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="213.0" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">factory_code</text>
+<rect x="284.0" y="590" width="67.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="317.9" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">name</text>
+<rect x="351.9" y="590" width="61.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="382.8" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">city</text>
+<rect x="413.7" y="590" width="139.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="483.2" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">fssai_license</text>
+<rect x="552.7" y="590" width="201.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="653.3" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">daily_capacity_units</text>
+<rect x="754.0" y="590" width="105.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="806.5" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">is_active</text>
+<rect x="859.1" y="590" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="920.6" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="729.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">INGREDIENT_LOT</text>
+<rect x="70.0" y="747" width="72.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="106.0" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="98.6" y1="781.0" x2="113.4" y2="781.0" stroke="#111" stroke-width="1.6"/>
+<rect x="142.0" y="747" width="99.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="191.9" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">lot_code</text>
+<rect x="241.8" y="747" width="139.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="311.3" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">ingredient_id</text>
+<rect x="380.8" y="747" width="120.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="440.8" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">supplier_id</text>
+<rect x="500.7" y="747" width="92.2" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="546.8" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">farm_id</text>
+<rect x="593.0" y="747" width="118.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="652.4" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">factory_id</text>
+<rect x="711.8" y="747" width="142.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="782.8" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">harvest_date</text>
+<rect x="853.8" y="747" width="149.2" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="928.4" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">promised_date</text>
+<rect x="1003.0" y="747" width="147.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1076.7" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">received_date</text>
+<rect x="1150.3" y="747" width="175.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1238.2" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">quantity_ordered</text>
+<rect x="1326.1" y="747" width="181.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1416.7" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">quantity_received</text>
+<rect x="1507.3" y="747" width="109.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1561.9" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">unit_cost</text>
+<rect x="1616.6" y="747" width="128.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1680.8" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">expiry_date</text>
+<rect x="1744.9" y="747" width="85.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1787.4" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">status</text>
+<rect x="1829.9" y="747" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1891.4" y="769.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="938.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">PRODUCT</text>
+<rect x="70.0" y="956" width="42.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="91.4" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="84.0" y1="990.0" x2="98.8" y2="990.0" stroke="#111" stroke-width="1.6"/>
+<rect x="112.8" y="956" width="56.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="141.1" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">sku</text>
+<rect x="169.3" y="956" width="67.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="203.3" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">name</text>
+<rect x="237.2" y="956" width="104.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="289.2" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">category</text>
+<rect x="341.2" y="956" width="137.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="410.1" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">net_quantity</text>
+<rect x="479.0" y="956" width="99.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="529.0" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">net_unit</text>
+<rect x="578.9" y="956" width="158.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="657.8" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">shelf_life_days</text>
+<rect x="736.8" y="956" width="181.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="827.4" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">storage_condition</text>
+<rect x="918.0" y="956" width="164.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1000.0" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">min_stock_units</text>
+<rect x="1082.0" y="956" width="124.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1144.1" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">description</text>
+<rect x="1206.1" y="956" width="120.7" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1266.5" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">image_path</text>
+<rect x="1326.9" y="956" width="105.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1379.4" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">is_active</text>
+<rect x="1432.0" y="956" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1493.5" y="978.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="1069.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">PRODUCTION_BATCH</text>
+<rect x="70.0" y="1087" width="56.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="98.0" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="90.6" y1="1121.0" x2="105.4" y2="1121.0" stroke="#111" stroke-width="1.6"/>
+<rect x="126.0" y="1087" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="187.5" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">batch_code</text>
+<rect x="249.0" y="1087" width="118.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="308.4" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">product_id</text>
+<rect x="367.8" y="1087" width="118.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="427.2" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">factory_id</text>
+<rect x="486.6" y="1087" width="86.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="529.7" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">line_no</text>
+<rect x="572.8" y="1087" width="143.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="644.4" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">planned_units</text>
+<rect x="715.9" y="1087" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="777.4" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">started_at</text>
+<rect x="838.9" y="1087" width="139.7" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="908.8" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">completed_at</text>
+<rect x="978.6" y="1087" width="85.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1021.1" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">status</text>
+<rect x="1063.6" y="1087" width="168.2" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1147.7" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">supervisor_name</text>
+<rect x="1231.9" y="1087" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1293.4" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_by</text>
+<rect x="1354.9" y="1087" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1416.4" y="1109.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="1252.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">BATCH_INPUT</text>
+<rect x="70.0" y="1270" width="99.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="119.9" y="1292.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">batch_id</text>
+<line x1="84.0" y1="1304.0" x2="155.8" y2="1304.0" stroke="#111" stroke-width="1.6"/>
+<rect x="169.8" y="1270" width="172.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="256.2" y="1292.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">ingredient_lot_id</text>
+<line x1="183.8" y1="1304.0" x2="328.6" y2="1304.0" stroke="#111" stroke-width="1.6"/>
+<rect x="342.6" y="1270" width="147.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="416.3" y="1292.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">quantity_used</text>
+<rect x="489.9" y="1270" width="104.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="541.9" y="1292.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">added_at</text>
+<text x="70.0" y="1396.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">FINISHED_LOT</text>
+<rect x="70.0" y="1414" width="104.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="122.0" y="1436.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="114.6" y1="1448.0" x2="129.4" y2="1448.0" stroke="#111" stroke-width="1.6"/>
+<rect x="174.0" y="1414" width="99.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="223.9" y="1436.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">lot_code</text>
+<rect x="273.8" y="1414" width="99.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="323.7" y="1436.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">batch_id</text>
+<rect x="373.6" y="1414" width="152.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="450.0" y="1436.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">quantity_units</text>
+<rect x="526.3" y="1414" width="132.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="592.5" y="1436.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">packaged_on</text>
+<rect x="658.8" y="1414" width="128.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="722.9" y="1436.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">expiry_date</text>
+<rect x="787.1" y="1414" width="85.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="829.6" y="1436.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">status</text>
+<rect x="872.1" y="1414" width="104.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="924.1" y="1436.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">qr_token</text>
+<rect x="976.1" y="1414" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1037.6" y="1436.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="1592.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">QUALITY_TEST</text>
+<rect x="70.0" y="1610" width="42.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="91.4" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="84.0" y1="1644.0" x2="98.8" y2="1644.0" stroke="#111" stroke-width="1.6"/>
+<rect x="112.8" y="1610" width="113.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="169.6" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">test_code</text>
+<rect x="226.3" y="1610" width="172.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="312.7" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">ingredient_lot_id</text>
+<rect x="399.1" y="1610" width="153.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="476.0" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">finished_lot_id</text>
+<rect x="552.9" y="1610" width="113.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="609.6" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">test_type</text>
+<rect x="666.4" y="1610" width="115.4" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="724.1" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">parameter</text>
+<rect x="781.8" y="1610" width="158.7" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="861.1" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">measured_value</text>
+<rect x="940.5" y="1610" width="61.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="971.4" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">unit</text>
+<rect x="1002.3" y="1610" width="119.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1062.1" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">lower_limit</text>
+<rect x="1121.9" y="1610" width="121.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1182.8" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">upper_limit</text>
+<rect x="1243.8" y="1610" width="80.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1284.2" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">result</text>
+<rect x="1324.6" y="1610" width="101.7" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1375.4" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">lab_name</text>
+<rect x="1426.3" y="1610" width="158.7" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1505.7" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">inspector_name</text>
+<rect x="1585.0" y="1610" width="113.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1641.8" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">tested_at</text>
+<rect x="1698.5" y="1610" width="75.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1736.3" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">notes</text>
+<rect x="1774.0" y="1610" width="132.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1840.3" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">recorded_by</text>
+<rect x="1906.5" y="1610" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1968.0" y="1632.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="1762.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">WAREHOUSE</text>
+<rect x="70.0" y="1780" width="72.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="106.0" y="1802.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="98.6" y1="1814.0" x2="113.4" y2="1814.0" stroke="#111" stroke-width="1.6"/>
+<rect x="142.0" y="1780" width="162.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="223.4" y="1802.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">warehouse_code</text>
+<rect x="304.9" y="1780" width="67.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="338.8" y="1802.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">name</text>
+<rect x="372.8" y="1780" width="61.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="403.7" y="1802.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">city</text>
+<rect x="434.6" y="1780" width="142.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="505.6" y="1802.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">storage_type</text>
+<rect x="576.6" y="1780" width="152.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="652.9" y="1802.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">capacity_units</text>
+<rect x="729.3" y="1780" width="122.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="790.6" y="1802.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">min_temp_c</text>
+<rect x="851.9" y="1780" width="126.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="915.3" y="1802.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">max_temp_c</text>
+<rect x="978.7" y="1780" width="105.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1031.2" y="1802.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">is_active</text>
+<rect x="1083.8" y="1780" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1145.3" y="1802.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="1919.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">INVENTORY</text>
+<rect x="70.0" y="1937" width="42.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="91.4" y="1959.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="84.0" y1="1971.0" x2="98.8" y2="1971.0" stroke="#111" stroke-width="1.6"/>
+<rect x="112.8" y="1937" width="139.7" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="182.7" y="1959.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">warehouse_id</text>
+<rect x="252.5" y="1937" width="153.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="329.4" y="1959.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">finished_lot_id</text>
+<rect x="406.3" y="1937" width="175.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="494.2" y="1959.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">quantity_on_hand</text>
+<rect x="582.1" y="1937" width="85.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="624.6" y="1959.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">status</text>
+<rect x="667.1" y="1937" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="728.6" y="1959.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">updated_at</text>
+<text x="70.0" y="2076.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">RETAILER</text>
+<rect x="70.0" y="2094" width="56.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="98.0" y="2116.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="90.6" y1="2128.0" x2="105.4" y2="2128.0" stroke="#111" stroke-width="1.6"/>
+<rect x="126.0" y="2094" width="143.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="197.6" y="2116.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">retailer_code</text>
+<rect x="269.1" y="2094" width="67.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="303.1" y="2116.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">name</text>
+<rect x="337.0" y="2094" width="143.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="408.6" y="2116.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">retailer_type</text>
+<rect x="480.2" y="2094" width="61.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="511.1" y="2116.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">city</text>
+<rect x="542.0" y="2094" width="94.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="589.2" y="2116.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">address</text>
+<rect x="636.5" y="2094" width="145.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="709.0" y="2116.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">contact_email</text>
+<rect x="781.5" y="2094" width="75.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="819.3" y="2116.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">phone</text>
+<rect x="857.0" y="2094" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="918.5" y="2116.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="2220.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">SHIPMENT</text>
+<rect x="70.0" y="2238" width="88.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="114.0" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="106.6" y1="2272.0" x2="121.4" y2="2272.0" stroke="#111" stroke-width="1.6"/>
+<rect x="158.0" y="2238" width="149.2" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="232.6" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">shipment_code</text>
+<rect x="307.2" y="2238" width="197.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="406.2" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">origin_warehouse_id</text>
+<rect x="505.1" y="2238" width="120.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="565.1" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">retailer_id</text>
+<rect x="625.0" y="2238" width="90.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="670.2" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">carrier</text>
+<rect x="715.4" y="2238" width="114.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="772.7" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">vehicle_no</text>
+<rect x="830.0" y="2238" width="162.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="911.1" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">is_refrigerated</text>
+<rect x="992.1" y="2238" width="122.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1053.5" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">min_temp_c</text>
+<rect x="1114.8" y="2238" width="126.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1178.2" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">max_temp_c</text>
+<rect x="1241.6" y="2238" width="85.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1284.1" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">status</text>
+<rect x="1326.6" y="2238" width="200.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1426.6" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">planned_dispatch_at</text>
+<rect x="1526.7" y="2238" width="147.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1600.4" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">dispatched_at</text>
+<rect x="1674.0" y="2238" width="200.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1774.1" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">expected_arrival_at</text>
+<rect x="1874.2" y="2238" width="133.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1941.0" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">delivered_at</text>
+<rect x="2007.8" y="2238" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="2069.3" y="2260.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="2416.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">SHIPMENT_ITEM</text>
+<rect x="70.0" y="2434" width="126.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="133.0" y="2456.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">shipment_id</text>
+<line x1="84.0" y1="2468.0" x2="182.0" y2="2468.0" stroke="#111" stroke-width="1.6"/>
+<rect x="196.0" y="2434" width="153.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="272.9" y="2456.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">finished_lot_id</text>
+<line x1="210.0" y1="2468.0" x2="335.8" y2="2468.0" stroke="#111" stroke-width="1.6"/>
+<rect x="349.8" y="2434" width="152.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="426.1" y="2456.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">quantity_units</text>
+<text x="70.0" y="2560.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">TEMPERATURE_READING</text>
+<rect x="70.0" y="2578" width="126.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="133.0" y="2600.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">shipment_id</text>
+<line x1="84.0" y1="2612.0" x2="182.0" y2="2612.0" stroke="#111" stroke-width="1.6"/>
+<rect x="196.0" y="2578" width="132.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="262.3" y="2600.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">recorded_at</text>
+<line x1="210.0" y1="2612.0" x2="314.5" y2="2612.0" stroke="#111" stroke-width="1.6"/>
+<rect x="328.5" y="2578" width="153.4" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="405.2" y="2600.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">temperature_c</text>
+<rect x="481.9" y="2578" width="95.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="529.8" y="2600.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">latitude</text>
+<rect x="577.6" y="2578" width="105.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="630.2" y="2600.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">longitude</text>
+<text x="70.0" y="2691.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">INVENTORY_MOVEMENT</text>
+<rect x="70.0" y="2709" width="42.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="91.4" y="2731.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="84.0" y1="2743.0" x2="98.8" y2="2743.0" stroke="#111" stroke-width="1.6"/>
+<rect x="112.8" y="2709" width="133.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="179.6" y="2731.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">inventory_id</text>
+<rect x="246.5" y="2709" width="155.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="324.1" y="2731.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">movement_type</text>
+<rect x="401.8" y="2709" width="152.6" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="478.1" y="2731.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">quantity_delta</text>
+<rect x="554.4" y="2709" width="126.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="617.4" y="2731.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">shipment_id</text>
+<rect x="680.4" y="2709" width="85.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="722.9" y="2731.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">reason</text>
+<rect x="765.4" y="2709" width="105.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="818.4" y="2731.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">moved_at</text>
+<rect x="871.3" y="2709" width="105.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="924.3" y="2731.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">moved_by</text>
+<text x="70.0" y="2848.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">RECALL</text>
+<rect x="70.0" y="2866" width="42.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="91.4" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="84.0" y1="2900.0" x2="98.8" y2="2900.0" stroke="#111" stroke-width="1.6"/>
+<rect x="112.8" y="2866" width="124.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="174.9" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">recall_code</text>
+<rect x="237.0" y="2866" width="67.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="270.5" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">title</text>
+<rect x="304.1" y="2866" width="132.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="370.4" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">hazard_type</text>
+<rect x="436.6" y="2866" width="99.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="486.5" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">severity</text>
+<rect x="536.4" y="2866" width="124.1" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="598.5" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">description</text>
+<rect x="660.6" y="2866" width="239.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="780.2" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">source_ingredient_lot_id</text>
+<rect x="899.8" y="2866" width="220.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1010.0" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">source_finished_lot_id</text>
+<rect x="1120.1" y="2866" width="192.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1216.4" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">source_shipment_id</text>
+<rect x="1312.7" y="2866" width="158.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1391.6" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">quality_test_id</text>
+<rect x="1470.6" y="2866" width="85.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1513.1" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">status</text>
+<rect x="1555.6" y="2866" width="136.7" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1624.0" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">is_simulation</text>
+<rect x="1692.3" y="2866" width="113.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1749.1" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">opened_by</text>
+<rect x="1805.8" y="2866" width="113.5" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1862.6" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">opened_at</text>
+<rect x="1919.3" y="2866" width="137.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="1988.2" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">activated_at</text>
+<rect x="2057.1" y="2866" width="109.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="2111.8" y="2888.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">closed_at</text>
+<text x="70.0" y="3044.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">RECALL_LOT</text>
+<rect x="70.0" y="3062" width="101.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="120.5" y="3084.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">recall_id</text>
+<line x1="84.0" y1="3096.0" x2="157.0" y2="3096.0" stroke="#111" stroke-width="1.6"/>
+<rect x="171.0" y="3062" width="153.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="247.8" y="3084.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">finished_lot_id</text>
+<line x1="185.0" y1="3096.0" x2="310.7" y2="3096.0" stroke="#111" stroke-width="1.6"/>
+<rect x="324.7" y="3062" width="158.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="403.7" y="3084.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">units_at_recall</text>
+<rect x="482.7" y="3062" width="166.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="565.9" y="3084.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">units_recovered</text>
+<rect x="649.0" y="3062" width="147.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="722.7" y="3084.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">action_status</text>
+<rect x="796.3" y="3062" width="104.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="848.3" y="3084.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">added_at</text>
+<text x="70.0" y="3188.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">PROFILE</text>
+<rect x="70.0" y="3206" width="88.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="114.0" y="3228.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="106.6" y1="3240.0" x2="121.4" y2="3240.0" stroke="#111" stroke-width="1.6"/>
+<rect x="158.0" y="3206" width="107.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="211.5" y="3228.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">full_name</text>
+<rect x="265.0" y="3206" width="61.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="296.0" y="3228.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">role</text>
+<rect x="326.9" y="3206" width="120.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="386.8" y="3228.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">supplier_id</text>
+<rect x="446.8" y="3206" width="118.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="506.2" y="3228.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">factory_id</text>
+<rect x="565.6" y="3206" width="139.7" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="635.5" y="3228.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">warehouse_id</text>
+<rect x="705.4" y="3206" width="120.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="765.3" y="3228.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">retailer_id</text>
+<rect x="825.3" y="3206" width="123.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="886.8" y="3228.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">created_at</text>
+<text x="70.0" y="3423.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">AUDIT_LOG</text>
+<rect x="70.0" y="3441" width="42.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="91.4" y="3463.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="84.0" y1="3475.0" x2="98.8" y2="3475.0" stroke="#111" stroke-width="1.6"/>
+<rect x="112.8" y="3441" width="120.7" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="173.2" y="3463.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">table_name</text>
+<rect x="233.5" y="3441" width="109.3" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="288.2" y="3463.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">record_id</text>
+<rect x="342.9" y="3441" width="80.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="383.3" y="3463.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">action</text>
+<rect x="423.7" y="3441" width="99.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="473.6" y="3463.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">old_data</text>
+<rect x="523.5" y="3441" width="105.9" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="576.5" y="3463.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">new_data</text>
+<rect x="629.4" y="3441" width="99.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="679.3" y="3463.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">actor_id</text>
+<rect x="729.2" y="3441" width="47.0" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6"/>
+<text x="752.7" y="3463.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">at</text>
+<text x="70.0" y="3577.0" font-family="Helvetica, Arial, sans-serif" font-size="23" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">AUTH.USERS  (Supabase Auth, managed schema)</text>
+<rect x="70.0" y="3595" width="42.8" height="44" fill="#f3f3f3" stroke="#111" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="91.4" y="3617.0" font-family="Helvetica, Arial, sans-serif" font-size="19" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">id</text>
+<line x1="84.0" y1="3629.0" x2="98.8" y2="3629.0" stroke="#111" stroke-width="1.6"/>
+<rect x="70" y="3762" width="2581" height="190" fill="#fff" stroke="#111" stroke-width="1.6"/>
+<text x="94.0" y="3798.0" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="start" dominant-baseline="central" fill="#111">Notation</text>
+<rect x="94" y="3826" width="120" height="36" fill="#f3f3f3" stroke="#111" stroke-width="1.4"/>
+<text x="154.0" y="3844.0" font-family="Helvetica, Arial, sans-serif" font-size="18" font-weight="normal" text-anchor="middle" dominant-baseline="central" fill="#111">attribute</text>
+<line x1="126" y1="3855" x2="182" y2="3855" stroke="#111" stroke-width="1.4"/>
+<text x="230.0" y="3844.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#111">Underlined = primary key (two underlined attributes = composite primary key)</text>
+<line x1="94" y1="3902" x2="214" y2="3902" stroke="#111" stroke-width="1.8" marker-end="url(#arr)"/>
+<text x="230.0" y="3902.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#111">Foreign key: arrow from the referencing attribute to the primary key it references</text>
+<text x="1320.0" y="3844.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#111">Junction relations: BATCH_INPUT, SHIPMENT_ITEM, RECALL_LOT · Weak entity: TEMPERATURE_READING (shipment_id, recorded_at)</text>
+<text x="1320.0" y="3902.0" font-family="Helvetica, Arial, sans-serif" font-size="20" font-weight="normal" text-anchor="start" dominant-baseline="central" fill="#111">Dashed relation: AUTH.USERS is managed by Supabase Auth; PROFILE.id references it (1:1)</text>
+</svg>

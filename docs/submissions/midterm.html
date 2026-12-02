@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>FoodTrace – Mid-Term Report</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  @page { size: Letter; margin: 0.8in 0.9in 0.8in 0.9in;
+          @bottom-center { content: counter(page); font-family: "Times New Roman", serif; font-size: 10pt; } }
+  body { font-size: 12pt; }
+  .hdr { font-size: 14pt; }
+  .hdr .course { font-size: 14pt; }
+  table.team td.title { font-size: 12pt; padding: 4pt 6pt; }
+  h2 { margin: 22pt 0 10pt 0; font-size: 13.5pt; }
+  h3 { font-size: 11.5pt; margin: 16pt 0 5pt; }
+  p.intro { margin-bottom: 6pt; }
+  pre { font-family: "Courier New", Courier, monospace; font-size: 9pt; line-height: 1.3; margin: 3pt 0 6pt;
+         padding: 6pt 9pt; border: 0.75pt solid #999; white-space: pre-wrap; word-break: break-word; }
+  pre.out { background: #f4f4f4; border-color: #bbb; }
+  p.lbl { font-weight: bold; font-size: 10.5pt; margin: 4pt 0 1pt; }
+  .q pre, .q h3 + p { break-inside: avoid; }
+  .q h3 { break-after: avoid; }
+  .ob { break-inside: avoid; }
+  table.grid { font-size: 10.5pt; }
+  table.grid th, table.grid td { padding: 3pt 6pt; }
+  pre.ct { font-size: 8.6pt; line-height: 1.25; padding: 5pt 9pt; margin: 0 0 11pt; break-inside: avoid; }
+  table.grid td.r { text-align: right; }
+  table.grid td:nth-child(2) { white-space: nowrap; }
+</style></head>
+<body>
+<div class="hdr">RV College of Engineering<sup>®</sup>, Bengaluru – 59<br>
+Department of Information Science and Engineering<br>
+<span class="course">Database Management Systems (CD252IA)</span></div>
+<div class="doc-title">Mid-Term Report on Database Project</div>
+<table class="team">
+  <tr><td class="title" colspan="3">TITLE: FoodTrace – Food Traceability and Safety Management System</td></tr>
+  <tr><td class="k" rowspan="2">TEAM</td><td>1RV24IS017</td><td>Aryan Chauhan</td></tr>
+  <tr><td>1RV24IS004</td><td>Aastha Singh</td></tr>
+</table>
+
+<h2>1. Tables created details</h2>
+<p class="intro">FoodTrace keeps a record of food from the farm to the shop, so that an unsafe lot can be traced to every
+product and shop it reached. The database is PostgreSQL (Supabase) and has the following 21 tables.</p>
+<table class="grid">
+<tr><th>No.</th><th>Table</th><th>Description</th><th>Records</th></tr>
+<tr><td>1</td><td><b>farm</b></td><td>Farms where raw ingredients are grown, with location and certification.</td><td class='r'>11</td></tr>
+<tr><td>2</td><td><b>supplier</b></td><td>Companies that sell ingredients to our factories (GSTIN, contact, status).</td><td class='r'>6</td></tr>
+<tr><td>3</td><td><b>ingredient</b></td><td>Master list of ingredients, their category, unit and allergen info.</td><td class='r'>14</td></tr>
+<tr><td>4</td><td><b>factory</b></td><td>Production plants with FSSAI licence and daily capacity.</td><td class='r'>3</td></tr>
+<tr><td>5</td><td><b>ingredient_lot</b></td><td>One delivery of an ingredient: supplier, farm, dates, quantity and status.</td><td class='r'>321</td></tr>
+<tr><td>6</td><td><b>product</b></td><td>Packaged products we sell (SKU, shelf life, storage).</td><td class='r'>8</td></tr>
+<tr><td>7</td><td><b>production_batch</b></td><td>One production run of a product on a factory line.</td><td class='r'>193</td></tr>
+<tr><td>8</td><td><b>batch_input</b></td><td>Which ingredient lots went into which batch, and how much.</td><td class='r'>1088</td></tr>
+<tr><td>9</td><td><b>finished_lot</b></td><td>Packed output of a batch, with expiry date and a QR token.</td><td class='r'>279</td></tr>
+<tr><td>10</td><td><b>quality_test</b></td><td>Lab test on an ingredient lot or a finished lot, with limits and result.</td><td class='r'>600</td></tr>
+<tr><td>11</td><td><b>warehouse</b></td><td>Storage sites with storage type, capacity and temperature range.</td><td class='r'>5</td></tr>
+<tr><td>12</td><td><b>inventory</b></td><td>Current stock of each finished lot in each warehouse.</td><td class='r'>295</td></tr>
+<tr><td>13</td><td><b>retailer</b></td><td>Shops, online stores and hotels that receive our products.</td><td class='r'>10</td></tr>
+<tr><td>14</td><td><b>shipment</b></td><td>A truck trip from a warehouse to a retailer, with timings and cold-chain range.</td><td class='r'>537</td></tr>
+<tr><td>15</td><td><b>shipment_item</b></td><td>Which finished lots were on which shipment.</td><td class='r'>1023</td></tr>
+<tr><td>16</td><td><b>temperature_reading</b></td><td>Temperature log of a shipment; identified by shipment + time.</td><td class='r'>2544</td></tr>
+<tr><td>17</td><td><b>inventory_movement</b></td><td>Ledger of every stock change (receipt, dispatch, damage, recall return).</td><td class='r'>1403</td></tr>
+<tr><td>18</td><td><b>recall</b></td><td>A recall or investigation, its hazard, severity and source lot or shipment.</td><td class='r'>2</td></tr>
+<tr><td>19</td><td><b>recall_lot</b></td><td>Finished lots covered by a recall and how many units came back.</td><td class='r'>1</td></tr>
+<tr><td>20</td><td><b>profile</b></td><td>Login user, role and the organisation they belong to.</td><td class='r'>6</td></tr>
+<tr><td>21</td><td><b>audit_log</b></td><td>Before/after copy of every change, written by triggers.</td><td class='r'>14</td></tr>
+</table>
+
+<h2>2. Table creation queries</h2>
+<pre class="ct">create table farm (
+  id uuid primary key,
+  farm_code text not null unique,
+  name text not null,
+  owner_name text not null,
+  village text not null,
+  district text not null,
+  state text not null,
+  latitude numeric(9,6) not null,
+  longitude numeric(9,6) not null,
+  area_hectares numeric(10,2) not null,
+  certification farm_certification not null,
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table supplier (
+  id uuid primary key,
+  supplier_code text not null unique,
+  name text not null unique,
+  gstin text not null unique,
+  contact_person text not null,
+  email text not null,
+  phone text not null,
+  city text not null,
+  status supplier_status not null,
+  onboarded_on date not null,
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table ingredient (
+  id uuid primary key,
+  ingredient_code text not null unique,
+  name text not null unique,
+  category ingredient_category not null,
+  unit measure_unit not null,
+  is_allergen boolean not null,
+  allergen_note text,
+  storage_condition storage_condition not null,
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table factory (
+  id uuid primary key,
+  factory_code text not null unique,
+  name text not null unique,
+  city text not null,
+  fssai_license text not null unique,
+  daily_capacity_units integer not null,
+  is_active boolean not null,
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table ingredient_lot (
+  id uuid primary key,
+  lot_code text not null unique,
+  ingredient_id uuid not null references ingredient(id),
+  supplier_id uuid not null references supplier(id),
+  farm_id uuid not null references farm(id),
+  factory_id uuid not null references factory(id),
+  harvest_date date not null,
+  promised_date date not null,
+  received_date date,
+  quantity_ordered numeric(12,3) not null,
+  quantity_received numeric(12,3) not null,
+  unit_cost numeric(12,2) not null,
+  expiry_date date not null,
+  status ingredient_lot_status not null,
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table product (
+  id uuid primary key,
+  sku text not null unique,
+  name text not null unique,
+  category product_category not null,
+  net_quantity numeric(10,2) not null,
+  net_unit net_unit not null,
+  shelf_life_days integer not null,
+  storage_condition storage_condition not null,
+  min_stock_units integer not null,
+  description text not null,
+  image_path text,
+  is_active boolean not null,
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table production_batch (
+  id uuid primary key,
+  batch_code text not null unique,
+  product_id uuid not null references product(id),
+  factory_id uuid not null references factory(id),
+  line_no smallint not null,
+  planned_units integer not null,
+  started_at timestamptz not null,
+  completed_at timestamptz,
+  status batch_status not null,
+  supervisor_name text not null,
+  created_by uuid references profile(id),
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table batch_input (
+  batch_id uuid not null references production_batch(id),
+  ingredient_lot_id uuid not null references ingredient_lot(id),
+  quantity_used numeric(12,3) not null,
+  added_at timestamptz not null,
+  primary key (batch_id, ingredient_lot_id)
+);</pre>
+<pre class="ct">create table finished_lot (
+  id uuid primary key,
+  lot_code text not null unique,
+  batch_id uuid not null references production_batch(id),
+  quantity_units integer not null,
+  packaged_on date not null,
+  expiry_date date not null,
+  status finished_lot_status not null,
+  qr_token uuid not null unique,
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table quality_test (
+  id uuid primary key,
+  test_code text not null unique,
+  ingredient_lot_id uuid references ingredient_lot(id),
+  finished_lot_id uuid references finished_lot(id),
+  test_type test_type not null,
+  parameter text not null,
+  measured_value numeric(14,4),
+  unit text,
+  lower_limit numeric(14,4),
+  upper_limit numeric(14,4),
+  result test_result not null,
+  lab_name text not null,
+  inspector_name text not null,
+  tested_at timestamptz not null,
+  notes text,
+  recorded_by uuid references profile(id),
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table warehouse (
+  id uuid primary key,
+  warehouse_code text not null unique,
+  name text not null unique,
+  city text not null,
+  storage_type storage_condition not null,
+  capacity_units integer not null,
+  min_temp_c numeric(5,2) not null,
+  max_temp_c numeric(5,2) not null,
+  is_active boolean not null,
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table inventory (
+  id uuid primary key,
+  warehouse_id uuid not null references warehouse(id),
+  finished_lot_id uuid not null references finished_lot(id),
+  quantity_on_hand integer not null,
+  status inventory_status not null,
+  updated_at timestamptz not null,
+  unique (warehouse_id, finished_lot_id)
+);</pre>
+<pre class="ct">create table retailer (
+  id uuid primary key,
+  retailer_code text not null unique,
+  name text not null unique,
+  retailer_type retailer_type not null,
+  city text not null,
+  address text not null,
+  contact_email text not null,
+  phone text not null,
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table shipment (
+  id uuid primary key,
+  shipment_code text not null unique,
+  origin_warehouse_id uuid not null references warehouse(id),
+  retailer_id uuid not null references retailer(id),
+  carrier text not null,
+  vehicle_no text not null,
+  is_refrigerated boolean not null,
+  min_temp_c numeric(5,2),
+  max_temp_c numeric(5,2),
+  status shipment_status not null,
+  planned_dispatch_at timestamptz not null,
+  dispatched_at timestamptz,
+  expected_arrival_at timestamptz not null,
+  delivered_at timestamptz,
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table shipment_item (
+  shipment_id uuid not null references shipment(id),
+  finished_lot_id uuid not null references finished_lot(id),
+  quantity_units integer not null,
+  primary key (shipment_id, finished_lot_id)
+);</pre>
+<pre class="ct">create table temperature_reading (
+  shipment_id uuid not null references shipment(id),
+  recorded_at timestamptz not null,
+  temperature_c numeric(5,2) not null,
+  latitude numeric(9,6),
+  longitude numeric(9,6),
+  primary key (shipment_id, recorded_at)
+);</pre>
+<pre class="ct">create table inventory_movement (
+  id bigint identity primary key,
+  inventory_id uuid not null references inventory(id),
+  movement_type movement_type not null,
+  quantity_delta integer not null,
+  shipment_id uuid references shipment(id),
+  reason text,
+  moved_at timestamptz not null,
+  moved_by uuid references profile(id)
+);</pre>
+<pre class="ct">create table recall (
+  id uuid primary key,
+  recall_code text not null unique,
+  title text not null,
+  hazard_type hazard_type not null,
+  severity severity_level not null,
+  description text not null,
+  source_ingredient_lot_id uuid references ingredient_lot(id),
+  source_finished_lot_id uuid references finished_lot(id),
+  source_shipment_id uuid references shipment(id),
+  quality_test_id uuid references quality_test(id),
+  status recall_status not null,
+  is_simulation boolean not null,
+  opened_by uuid references profile(id),
+  opened_at timestamptz not null,
+  activated_at timestamptz,
+  closed_at timestamptz
+);</pre>
+<pre class="ct">create table recall_lot (
+  recall_id uuid not null references recall(id),
+  finished_lot_id uuid not null references finished_lot(id),
+  units_at_recall integer not null,
+  units_recovered integer not null,
+  action_status recall_action_status not null,
+  added_at timestamptz not null,
+  primary key (recall_id, finished_lot_id)
+);</pre>
+<pre class="ct">create table profile (
+  id uuid primary key references auth.users(id),
+  full_name text not null,
+  role app_role not null,
+  supplier_id uuid references supplier(id),
+  factory_id uuid references factory(id),
+  warehouse_id uuid references warehouse(id),
+  retailer_id uuid references retailer(id),
+  created_at timestamptz not null
+);</pre>
+<pre class="ct">create table audit_log (
+  id bigint identity primary key,
+  table_name text not null,
+  record_id text not null,
+  action text not null,
+  old_data jsonb,
+  new_data jsonb,
+  actor_id uuid,
+  at timestamptz not null
+);</pre>
+
+<h2>3. Table population queries</h2>
+<div class="q"><h3>3.1 FACTORY</h3><pre style="break-inside: auto">insert into factory (factory_code, name, city, fssai_license, daily_capacity_units) values
+ (&#x27;FAC-001&#x27;,&#x27;Amrapur Foods Works&#x27;,&#x27;Amrapur&#x27;,&#x27;10019022000123&#x27;,12000),
+ (&#x27;FAC-002&#x27;,&#x27;Kesarwadi Dairy Kitchen&#x27;,&#x27;Kesarwadi&#x27;,&#x27;10019022000456&#x27;,8000),
+ (&#x27;FAC-003&#x27;,&#x27;Suryanagar Ready Foods&#x27;,&#x27;Suryanagar&#x27;,&#x27;10019022000789&#x27;,9000);</pre></div>
+<div class="q"><h3>3.2 WAREHOUSE</h3><pre style="break-inside: auto">insert into warehouse (warehouse_code, name, city, storage_type, capacity_units, min_temp_c,
+  max_temp_c) values
+ (&#x27;WH-001&#x27;,&#x27;Amrapur Central DC&#x27;,&#x27;Amrapur&#x27;,&#x27;ambient&#x27;,60000,15,30),
+ (&#x27;WH-002&#x27;,&#x27;Kesarwadi Cold Hub&#x27;,&#x27;Kesarwadi&#x27;,&#x27;chilled&#x27;,25000,2,8),
+ (&#x27;WH-003&#x27;,&#x27;Suryanagar Regional DC&#x27;,&#x27;Suryanagar&#x27;,&#x27;ambient&#x27;,45000,15,30),
+ (&#x27;WH-004&#x27;,&#x27;Devgiri Cold Store&#x27;,&#x27;Devgiri&#x27;,&#x27;chilled&#x27;,15000,2,8),
+ (&#x27;WH-005&#x27;,&#x27;Neelkanth Transit Depot&#x27;,&#x27;Neelkanth&#x27;,&#x27;ambient&#x27;,30000,15,32);</pre></div>
+<div class="q"><h3>3.3 INGREDIENT</h3><pre style="break-inside: auto">insert into ingredient (ingredient_code, name, category, unit, is_allergen, allergen_note,
+  storage_condition) values
+ (&#x27;ING-001&#x27;,&#x27;Basmati Rice&#x27;,&#x27;grain&#x27;,&#x27;kg&#x27;,false,null,&#x27;ambient&#x27;),
+ (&#x27;ING-002&#x27;,&#x27;Whole Wheat&#x27;,&#x27;grain&#x27;,&#x27;kg&#x27;,true,&#x27;Gluten (wheat)&#x27;,&#x27;ambient&#x27;),
+ (&#x27;ING-003&#x27;,&#x27;Finger Millet (Ragi)&#x27;,&#x27;grain&#x27;,&#x27;kg&#x27;,false,null,&#x27;ambient&#x27;),
+ (&#x27;ING-004&#x27;,&#x27;Toor Dal&#x27;,&#x27;pulse&#x27;,&#x27;kg&#x27;,false,null,&#x27;ambient&#x27;),
+ (&#x27;ING-005&#x27;,&#x27;Turmeric Powder&#x27;,&#x27;spice&#x27;,&#x27;kg&#x27;,false,null,&#x27;ambient&#x27;),
+ (&#x27;ING-006&#x27;,&#x27;Red Chilli Powder&#x27;,&#x27;spice&#x27;,&#x27;kg&#x27;,false,null,&#x27;ambient&#x27;),
+ (&#x27;ING-007&#x27;,&#x27;Cumin Seed&#x27;,&#x27;spice&#x27;,&#x27;kg&#x27;,false,null,&#x27;ambient&#x27;),
+ (&#x27;ING-008&#x27;,&#x27;Black Pepper&#x27;,&#x27;spice&#x27;,&#x27;kg&#x27;,false,null,&#x27;ambient&#x27;),
+ (&#x27;ING-009&#x27;,&#x27;Whole Milk&#x27;,&#x27;dairy&#x27;,&#x27;l&#x27;,true,&#x27;Milk&#x27;,&#x27;chilled&#x27;),
+ (&#x27;ING-010&#x27;,&#x27;Cold-Pressed Groundnut Oil&#x27;,&#x27;oil&#x27;,&#x27;l&#x27;,true,&#x27;Peanut (groundnut)&#x27;,&#x27;ambient&#x27;),
+ (&#x27;ING-011&#x27;,&#x27;Tomato&#x27;,&#x27;produce&#x27;,&#x27;kg&#x27;,false,null,&#x27;chilled&#x27;),
+ (&#x27;ING-012&#x27;,&#x27;Alphonso Mango Pulp&#x27;,&#x27;produce&#x27;,&#x27;kg&#x27;,false,null,&#x27;chilled&#x27;),
+ (&#x27;ING-013&#x27;,&#x27;Organic Jaggery&#x27;,&#x27;sweetener&#x27;,&#x27;kg&#x27;,false,null,&#x27;ambient&#x27;),
+ (&#x27;ING-014&#x27;,&#x27;Green Cardamom&#x27;,&#x27;spice&#x27;,&#x27;kg&#x27;,false,null,&#x27;ambient&#x27;);</pre></div>
+
+<h2>4. Query execution for data retrieval</h2>
+<div class="q"><h3>4.1 Total units produced for each product</h3>
+<pre>select p.sku, p.name, count(distinct pb.id) as batches, sum(fl.quantity_units) as units_produced
+  from product p
+  join production_batch pb on pb.product_id = p.id
+  join finished_lot fl     on fl.batch_id = pb.id
+ group by p.sku, p.name
+ order by units_produced desc;</pre><div class="ob"><p class="lbl">Output:</p><pre class="out">    sku     |           name            | batches | units_produced 
+------------+---------------------------+---------+----------------
+ FT-SNK-001 | Masala Millet Crisps      |      24 |          92284
+ FT-BEV-002 | Alphonso Mango Lassi      |      24 |          68661
+ FT-STP-001 | Basmati Pulao Kit         |      23 |          55448
+ FT-RDY-002 | Dal Tadka Ready Meal      |      24 |          51235
+ FT-CND-001 | Tomato Jaggery Chutney    |      24 |          42241
+ FT-BEV-001 | Golden Turmeric Latte Mix |      24 |          35223
+ FT-BKR-001 | Multigrain Atta Bread     |      24 |          20685
+ FT-RDY-001 | Paneer Tikka Masala       |      24 |          16231
+(8 rows)</pre></div></div>
+<div class="q"><h3>4.2 Suppliers with more than one rejected ingredient lot</h3>
+<pre>select s.name,
+       count(*) filter (where il.status = &#x27;rejected&#x27;) as rejected_lots,
+       count(*) as total_lots
+  from supplier s
+  join ingredient_lot il on il.supplier_id = s.id
+ group by s.name
+having count(*) filter (where il.status = &#x27;rejected&#x27;) &gt; 1
+ order by rejected_lots desc;</pre><div class="ob"><p class="lbl">Output:</p><pre class="out">            name            | rejected_lots | total_lots 
+----------------------------+---------------+------------
+ Greenline Agro Aggregators |            13 |         32
+(1 row)</pre></div></div>
+<div class="q"><h3>4.3 Retailers that received products made from ingredient lot IL-2026-0144</h3>
+<pre>select r.name as retailer, r.city,
+       count(distinct s.id) as shipments,
+       sum(si.quantity_units) as units_received
+  from ingredient_lot il
+  join batch_input bi   on bi.ingredient_lot_id = il.id
+  join finished_lot fl  on fl.batch_id = bi.batch_id
+  join shipment_item si on si.finished_lot_id = fl.id
+  join shipment s       on s.id = si.shipment_id
+  join retailer r       on r.id = s.retailer_id
+ where il.lot_code = &#x27;IL-2026-0144&#x27;
+ group by r.name, r.city
+ order by units_received desc;</pre><div class="ob"><p class="lbl">Output:</p><pre class="out">           retailer           |    city    | shipments | units_received 
+------------------------------+------------+-----------+----------------
+ Devgiri Daily Needs          | Devgiri    |         4 |           2593
+ QuickCart Express            | Suryanagar |         4 |           2075
+ NatureFirst Organics         | Amrapur    |         2 |           1626
+ Vardhan Mart                 | Suryanagar |         2 |           1521
+ Annapurna Kirana Stores      | Kesarwadi  |         2 |            685
+ GreenBasket Online           | Amrapur    |         3 |            664
+ FreshKart Supermarket        | Amrapur    |         2 |            554
+ Neelkanth Bazaar             | Neelkanth  |         1 |            546
+ Hotel Sahyadri Residency     | Neelkanth  |         1 |            443
+ Spice Route Restaurant Group | Devgiri    |         1 |            404
+(10 rows)</pre></div></div>
+<div class="q"><h3>4.4 Finished lots that failed at least one quality test</h3>
+<pre>select fl.lot_code, fl.status
+  from finished_lot fl
+ where exists (select 1 from quality_test q
+                where q.finished_lot_id = fl.id and q.result = &#x27;fail&#x27;);</pre><div class="ob"><p class="lbl">Output:</p><pre class="out">   lot_code   | status  
+--------------+---------
+ FL-2026-0010 | on_hold
+ FL-2026-0011 | on_hold
+ FL-2026-0048 | on_hold
+ FL-2026-0090 | on_hold
+ FL-2026-0104 | on_hold
+ FL-2026-0142 | on_hold
+ FL-2026-0179 | on_hold
+ FL-2026-0234 | on_hold
+(8 rows)</pre></div></div>
+<div class="q"><h3>4.5 Shipments where the temperature went above the allowed limit</h3>
+<pre>select s.shipment_code, t.recorded_at::timestamp(0) as recorded_at,
+       t.temperature_c, s.max_temp_c,
+       t.temperature_c - s.max_temp_c as over_by
+  from temperature_reading t
+  join shipment s on s.id = t.shipment_id
+ where s.is_refrigerated
+   and t.temperature_c &gt; s.max_temp_c
+ order by t.recorded_at;</pre><div class="ob"><p class="lbl">Output:</p><pre class="out"> shipment_code |     recorded_at     | temperature_c | max_temp_c | over_by 
+---------------+---------------------+---------------+------------+---------
+ SH-2026-0528  | 2026-11-15 12:23:00 |         10.14 |       8.00 |    2.14
+ SH-2026-0528  | 2026-11-15 13:53:00 |         11.88 |       8.00 |    3.88
+ SH-2026-0528  | 2026-11-15 15:23:00 |         12.44 |       8.00 |    4.44
+ SH-2026-0528  | 2026-11-15 16:53:00 |         10.61 |       8.00 |    2.61
+(4 rows)</pre></div></div>
+</body></html>

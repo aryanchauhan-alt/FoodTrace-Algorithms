@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+  --font-display: var(--font-display);
+  --color-glow: var(--glow);
+  --color-glow-2: var(--glow-2);
+  --color-glow-3: var(--glow-3);
+  --color-forest: var(--forest);
+  --color-sage: var(--sage);
+  --color-ivory: var(--ivory);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-success: var(--success);
+  --color-critical: var(--critical);
+  --color-info: var(--info);
+  --color-chart-grid: var(--chart-grid);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* ---------------------------------------------------------------------------
+   FoodTrace design tokens — nature-inspired, restrained, high-contrast text.
+   Forest #183D32 · Green #285C45 · Sage #A8BBA2 · Ivory #F7F5EF · Off-white #FCFBF7
+   Charcoal #252A26 · Grey #858B84 · Amber #D99A38 · Critical #C94C45
+   --------------------------------------------------------------------------- */
+:root {
+  --background: #fcfbf7;
+  --foreground: #252a26;
+  --card: #ffffff;
+  --card-foreground: #252a26;
+  --popover: #ffffff;
+  --popover-foreground: #252a26;
+  --primary: #285c45;
+  --primary-foreground: #fcfbf7;
+  --secondary: #eef2ea;
+  --secondary-foreground: #183d32;
+  --muted: #f3f1ea;
+  --muted-foreground: #5f655e;          /* darker than #858B84 so body text passes WCAG AA */
+  --accent: #e8eee4;
+  --accent-foreground: #183d32;
+  --destructive: #c94c45;
+  --border: #e5e2d8;
+  --input: #dcd8cc;
+  --ring: #3f7a5d;
+  --forest: #183d32;
+  --sage: #a8bba2;
+  --ivory: #f7f5ef;
+  --warning: #d99a38;
+  --warning-foreground: #6b4510;
+  --success: #3f7a5d;
+  --critical: #c94c45;
+  /* categorical series — validated (dataviz validate_palette.js, light, all checks pass) */
+  --chart-1: #2f8a5c;
+  --chart-2: #3b73b9;
+  --chart-3: #d5901e;
+  --chart-4: #8458b0;
+  --chart-5: #8a918a;   /* "Other" / neutral */
+  --chart-grid: #ece9e0;
+  --info: #2c5a93;
+  --radius: 0.625rem;
+  --sidebar: #f7f5ef;
+  --sidebar-foreground: #252a26;
+  --sidebar-primary: #183d32;
+  --sidebar-primary-foreground: #fcfbf7;
+  --sidebar-accent: #ebeee6;
+  --sidebar-accent-foreground: #183d32;
+  --sidebar-border: #e5e2d8;
+  --sidebar-ring: #3f7a5d;
+}
+
+.dark {
+  /* "Night market" — near-black field green with neon lime, emerald and amber glows */
+  --background: #060a08;
+  --foreground: #eef3ea;
+  --card: #0d1411;
+  --card-foreground: #eef3ea;
+  --popover: #0f1713;
+  --popover-foreground: #eef3ea;
+  --primary: #c6f432;
+  --primary-foreground: #0a1204;
+  --secondary: #141f1a;
+  --secondary-foreground: #eef3ea;
+  --muted: #121b17;
+  --muted-foreground: #9aa89f;
+  --accent: #18241e;
+  --accent-foreground: #eef3ea;
+  --destructive: #ff6b5e;
+  --border: #1e2b25;
+  --input: #2a3a33;
+  --ring: #c6f432;
+  --glow: #c6f432;      /* lime */
+  --glow-2: #2ef0a0;    /* emerald */
+  --glow-3: #ffb547;    /* amber */
+  --forest: #0b1310;
+  --sage: #a9c7b1;
+  --ivory: #eef3ea;
+  --warning: #ffb547;
+  --warning-foreground: #ffcf85;
+  --success: #4fe3a0;
+  --critical: #ff6b5e;
+  /* validated against the dark card surface */
+  --chart-1: #48a673;
+  --chart-2: #5a8bcc;
+  --chart-3: #bf8226;
+  --chart-4: #9a74c4;
+  --chart-5: #7d857f;
+  --chart-grid: #1c2722;
+  --info: #8fb4e6;
+  --sidebar: #070c0a;
+  --sidebar-foreground: #dfe7e0;
+  --sidebar-primary: #c6f432;
+  --sidebar-primary-foreground: #0a1204;
+  --sidebar-accent: #121c17;
+  --sidebar-accent-foreground: #eef3ea;
+  --sidebar-border: #17221d;
+  --sidebar-ring: #c6f432;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, color-mix(in oklab, var(--glow-2) 9%, transparent), transparent 70%),
+      radial-gradient(50rem 30rem at -10% 110%, color-mix(in oklab, var(--glow) 6%, transparent), transparent 70%);
+    background-attachment: fixed;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer base {
+  h1, h2, h3 { text-wrap: balance; }
+  ::selection { background: var(--glow); color: #0a1204; }
+  :focus-visible { outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* subtle paper grain used on editorial surfaces */
+.paper {
+  background-color: var(--ivory);
+  background-image: radial-gradient(color-mix(in oklab, var(--forest) 5%, transparent) 0.6px, transparent 0.6px);
+  background-size: 14px 14px;
+}
+
+/* ---------- glow + editorial utilities (redesign) ---------- */
+.glow-text { text-shadow: 0 0 28px color-mix(in oklab, var(--glow) 55%, transparent); }
+.glow-box { box-shadow: 0 0 0 1px color-mix(in oklab, var(--glow) 40%, transparent), 0 0 40px -10px color-mix(in oklab, var(--glow) 70%, transparent); }
+.display { font-family: var(--font-display); text-transform: uppercase; line-height: 0.86; letter-spacing: -0.01em; }
+.eyebrow { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; color: var(--muted-foreground); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 32s linear infinite; }

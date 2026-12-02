@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>FoodTrace – Synopsis</title>
+<link rel="stylesheet" href="shared.css"></head>
+<body>
+<div class="hdr">RV College of Engineering<sup>®</sup>, Bengaluru – 59<br>
+Department of Information Science and Engineering<br>
+<span class="course">Database Management Systems (CD252IA)</span></div>
+
+<div class="doc-title">Synopsis</div>
+
+<table class="team">
+  <tr><td class="k">TITLE</td><td class="title" colspan="2">FoodTrace – Intelligent Food Traceability &amp; Safety Management System</td></tr>
+  <tr><td class="k" rowspan="2">TEAM</td><td>1RV24IS017</td><td>Aryan Chauhan</td></tr>
+  <tr><td>1RV24IS004</td><td>Aastha Singh</td></tr>
+</table>
+
+<h2><span class="n">1.</span>Introduction</h2>
+<p>FoodTrace is a database-driven web platform that records the complete history of food products from the farm where
+an ingredient was harvested, through the supplier, factory, production batch, warehouse and shipment, to the retailer
+that sold it. Its key capability is <b>impact analysis</b>: when a laboratory finds a contaminated ingredient lot, FoodTrace
+uses relational queries to identify, in seconds, every batch, finished lot, warehouse stock position, shipment and
+retailer affected, and then quarantines that stock and runs the recall as a single database transaction.</p>
+
+<h2><span class="n">2.</span>Existing System</h2>
+<ul>
+  <li>Traceability data is spread across supplier invoices, factory batch sheets, spreadsheets and paper delivery notes.</li>
+  <li>Tracing a contaminated ingredient forward to retailers is a manual, multi-day process that is error-prone and often over-recalls whole product lines.</li>
+  <li>No enforced link between an ingredient lot and the batches that consumed it; stock and recall quantities are reconciled by hand.</li>
+  <li>Quality results, cold-chain temperatures and recall progress are not connected, and consumers cannot verify a product's origin.</li>
+</ul>
+
+<h2><span class="n">3.</span>Proposed System</h2>
+<ul>
+  <li><b>Single relational record</b> of farms, suppliers, ingredient lots, production batches, finished lots, inventory, shipments, retailers, quality tests and recalls, linked by foreign keys.</li>
+  <li><b>Forward and backward traceability</b> computed by stored functions (<i>trace_forward</i>, <i>trace_backward</i>) instead of manual searches.</li>
+  <li><b>Recall engine</b>: <i>recall_impact</i> previews the affected lots, quantities, shipments and retailers; <i>confirm_recall</i> snapshots the lots and a trigger quarantines their stock, all in one ACID transaction.</li>
+  <li><b>Integrity by design</b>: CHECK/UNIQUE/FK constraints, triggers that block negative stock and the dispatch of quarantined, held, recalled or expired lots, FEFO allocation and an append-only stock ledger.</li>
+  <li><b>Role-based access</b> for six roles (admin, supplier, manufacturer, warehouse manager, retailer, quality inspector) enforced by PostgreSQL Row Level Security, not just by the user interface.</li>
+  <li>Live dashboards, supplier reliability scores and public QR verification of finished lots.</li>
+</ul>
+
+<h2><span class="n">4.</span>Relational Database Structure</h2>
+<p>The database (PostgreSQL 17 on Supabase) has 21 relations normalised to 3NF. <b>Core entities:</b> FARM, SUPPLIER,
+INGREDIENT, INGREDIENT_LOT, FACTORY, PRODUCT, PRODUCTION_BATCH, FINISHED_LOT, QUALITY_TEST, WAREHOUSE, INVENTORY,
+SHIPMENT, RETAILER and RECALL. <b>Associative relations</b> resolve the M:N relationships: BATCH_INPUT (batch consumes
+ingredient lots, with quantity used), SHIPMENT_ITEM (shipment carries finished lots) and RECALL_LOT (recall affects
+finished lots, with units recovered). TEMPERATURE_READING is a <b>weak entity</b> of SHIPMENT keyed by (shipment_id,
+recorded_at). Supporting relations store the stock movement ledger (INVENTORY_MOVEMENT), user roles (PROFILE) and an
+audit trail (AUDIT_LOG). Stored data includes origin coordinates and certifications, lot quantities and dates, test
+measurements and limits, stock balances, shipment timestamps and cold-chain readings, and recall progress.</p>
+
+<h2><span class="n">5.</span>RDBMS / NoSQL Integration</h2>
+<p>All transactional data is kept in the relational model. Semi-structured, document-style data is handled with
+PostgreSQL's <b>JSONB</b> type inside the same database, so it shares one transaction boundary with the relational
+rows: AUDIT_LOG stores before/after snapshots of every changed row as JSONB documents written by triggers, and the
+traceability and recall-impact functions (<i>trace_forward</i>, <i>trace_backward</i>, <i>recall_impact</i>) return
+nested JSONB documents (source lot, batches, finished lots, stock, shipments, retailers) that the application renders
+as graphs, timelines and tables. Unstructured files (product images, generated recall reports) are kept in
+<b>Supabase Storage</b> object buckets, with access governed by the same role checks as the relational data.</p>
+
+<h2><span class="n">6.</span>Societal Concern</h2>
+<p>Food-borne illness and adulteration (for example lead chromate in turmeric or aflatoxin in chilli powder) harm
+public health, and slow, imprecise recalls both endanger consumers and waste safe food. FoodTrace shortens recall time
+from days to minutes, limits recalls to precisely the affected lots (reducing food waste), supports FSSAI compliance and
+lets consumers verify a product's origin, quality status and recall status by scanning a QR code.</p>
+
+<h2><span class="n">7.</span>Innovative Experiment</h2>
+<ul>
+  <li><b>AI investigation assistant</b> (Google Gemini): answers questions such as "which retailers received products made from this lot?" by calling predefined, role-checked database functions; it never runs free-form SQL and always shows the supporting records.</li>
+  <li><b>Interactive 3D farm-to-fork visualisation</b> (Three.js / React Three Fiber) whose farms, factories, warehouses and stores are bound to live database records.</li>
+  <li><b>QR-code product verification</b> through a restricted SECURITY DEFINER function that discloses only non-confidential fields.</li>
+  <li><b>IoT-style cold-chain monitoring</b>: refrigerated-shipment temperature readings with automatic excursion detection.</li>
+</ul>
+</body></html>

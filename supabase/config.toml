@@ -1,0 +1,21 @@
+# Supabase CLI configuration.
+#
+# FoodTrace runs on a HOSTED Supabase Cloud project. The CLI is used only as a
+# migration-management tool against that project:
+#     npx supabase login
+#     npx supabase link --project-ref <your-project-ref>
+#     npx supabase db push            # applies supabase/migrations to the cloud database
+# `supabase start` / Docker / a local database are NOT used.
+project_id = "foodtrace"
+
+[api]
+schemas = ["public"]          # the private `app` schema is intentionally NOT exposed by the Data API
+
+[db]
+major_version = 17
+
+[db.seed]
+# Seeding the cloud project is done explicitly with scripts/db-seed.sh (it refuses to overwrite
+# existing FoodTrace data unless you pass --force). It is never run implicitly by `db push`.
+enabled = false
+sql_paths = ["./seed/*.sql"]
