@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { DetailSkeleton } from "@/components/data/detail-skeleton";
 import { KeyValues, MiniStat, Section } from "@/components/data/section";
-import { SimpleTable } from "@/components/data/simple-table";
+import { DateSimpleTable } from "@/components/data/date-simple-table";
 import { Code, StatusBadge } from "@/components/data/status-badge";
 import { TL } from "@/components/data/tl";
 import { MasterActions } from "@/features/master/detail-actions";
@@ -46,16 +46,38 @@ async function Detail({ params }: { params: PageProps<"/app/ingredients/[id]">["
           </ul>
         </Section>
         <Section title="Lots" className="lg:col-span-2" bodyClassName="p-0">
-          <SimpleTable caption="Ingredient lots" rows={lots} rowKey={(l) => l.id}
-            columns={[
-              { header: "Lot", cell: (l) => <TL href={href.ingredientLot(l.id)}><Code>{l.lot_code}</Code></TL> },
-              { header: "Supplier", cell: (l) => l.supplier ? <TL href={href.supplier(l.supplier.id)}>{l.supplier.name}</TL> : "—" },
-              { header: "Farm", cell: (l) => l.farm ? <TL href={href.farm(l.farm.id)}>{l.farm.name}</TL> : "—" },
-              { header: "Factory", cell: (l) => l.factory?.name },
-              { header: "Received", cell: (l) => fmtDate(l.received_date) },
-              { header: "Remaining", cell: (l) => fmtQty(Number(l.quantity_received) - l.consumed, ingredient.unit) },
-              { header: "Status", cell: (l) => <StatusBadge status={l.status} /> },
-            ]} />
+          <DateSimpleTable
+            caption="Ingredient lots"
+            dateFields={[
+              { key: "primary", label: "Received" },
+              { key: "secondary", label: "Expiry" },
+            ]}
+            headers={[
+              { label: "Lot" },
+              { label: "Supplier" },
+              { label: "Farm" },
+              { label: "Factory" },
+              { label: "Received" },
+              { label: "Remaining" },
+              { label: "Status" },
+            ]}
+            rows={lots.map((l) => ({
+              id: l.id,
+              date: l.received_date,
+              secondaryDate: l.expiry_date,
+              tr: (
+                <tr key={l.id} className="border-b border-border/70 last:border-0">
+                  <td className="px-4 py-2.5 whitespace-nowrap"><TL href={href.ingredientLot(l.id)}><Code>{l.lot_code}</Code></TL></td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{l.supplier ? <TL href={href.supplier(l.supplier.id)}>{l.supplier.name}</TL> : "—"}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{l.farm ? <TL href={href.farm(l.farm.id)}>{l.farm.name}</TL> : "—"}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{l.factory?.name}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{fmtDate(l.received_date)}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{fmtQty(Number(l.quantity_received) - l.consumed, ingredient.unit)}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap"><StatusBadge status={l.status} /></td>
+                </tr>
+              ),
+            }))}
+          />
         </Section>
       </div>
     </>

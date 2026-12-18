@@ -6,13 +6,13 @@ import { Dashboard, DashboardSkeleton } from "@/features/overview/dashboard";
 import { Greeting } from "@/features/overview/greeting";
 import { OverviewMetrics, OverviewMetricsSkeleton } from "@/features/overview/metrics";
 import { RangeFilter } from "@/features/overview/range-filter";
-import { parseRange } from "@/services/dashboard";
+import { parseDateRangeParams } from "@/lib/date-filter";
 
 export const metadata: Metadata = { title: "Overview" };
 
 async function DashboardForRange({ searchParams }: { searchParams: PageProps<"/app">["searchParams"] }) {
-  const { range } = await searchParams;
-  return <Dashboard range={parseRange(range)} />;
+  const { range, from, to } = await searchParams;
+  return <Dashboard filter={parseDateRangeParams({ range, from, to }, "90d")} />;
 }
 
 export default function OverviewPage({ searchParams }: PageProps<"/app">) {

@@ -12,16 +12,18 @@ export const metadata: Metadata = { title: "Traceability explorer" };
 
 async function Starters() {
   const sb = await createClient();
-  const [{ data: bad }, { data: fl }] = await Promise.all([
+  const [{ data: bad }, { data: badFl }, { data: fl }] = await Promise.all([
     sb.from("ingredient_lot").select("id, lot_code, ingredient:ingredient_id(name)").eq("status", "quarantined").limit(2),
-    sb.from("finished_lot").select("id, lot_code, batch:batch_id(product:product_id(name))").eq("status", "released").order("packaged_on", { ascending: false }).limit(2),
+    sb.from("finished_lot").select("id, lot_code, status, batch:batch_id(product:product_id(name))").in("status", ["on_hold", "recalled", "quarantined"]).order("packaged_on", { ascending: false }).limit(2),
+    sb.from("finished_lot").select("id, lot_code, batch:batch_id(product:product_id(name))").eq("status", "released").order("packaged_on", { ascending: false }).limit(1),
   ]);
   return (
     <div className="rounded-2xl border border-border bg-card p-8">
-      <EmptyState title="Trace anything" description="Search above, or start from one of these real records:" />
+      <EmptyState title="Trace anything" description="Search above, or compare Forward vs Backward trace from these real records:" />
       <div className="flex flex-wrap justify-center gap-2">
-        {(bad ?? []).map((l) => <Link key={l.id} href={`/app/trace?type=ingredient_lot&id=${l.id}`} className="rounded-full border border-critical/40 bg-critical/5 px-3 py-1.5 text-sm text-critical hover:border-critical">⚠ Forward: {l.ingredient?.name} {l.lot_code}</Link>)}
-        {(fl ?? []).map((l) => <Link key={l.id} href={`/app/trace?type=finished_lot&id=${l.id}`} className="rounded-full border border-border px-3 py-1.5 text-sm hover:border-primary">Backward: {l.batch?.product?.name} {l.lot_code}</Link>)}
+        {(bad ?? []).map((l) => <Link key={l.id} href={`/app/trace?type=ingredient_lot&id=${l.id}`} className="rounded-full border border-critical/40 bg-critical/5 px-3 py-1.5 text-sm text-critical hover:border-critical">⚠ Forward: {l.ingredient?.name} {l.lot_code} →</Link>)}
+        {(badFl ?? []).map((l) => <Link key={l.id} href={`/app/trace?type=finished_lot&id=${l.id}`} className="rounded-full border border-critical/40 bg-critical/5 px-3 py-1.5 text-sm text-critical hover:border-critical">⚠ ← Backward: {l.batch?.product?.name} {l.lot_code}</Link>)}
+        {(fl ?? []).map((l) => <Link key={l.id} href={`/app/trace?type=finished_lot&id=${l.id}`} className="rounded-full border border-border px-3 py-1.5 text-sm hover:border-primary">✓ ← Backward: {l.batch?.product?.name} {l.lot_code}</Link>)}
       </div>
     </div>
   );

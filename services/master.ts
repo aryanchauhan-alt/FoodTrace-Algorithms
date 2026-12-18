@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 export async function listFarms() {
   const sb = await createClient();
   const { data, error } = await sb.from("farm")
-    .select("id, farm_code, name, owner_name, district, state, area_hectares, certification, latitude, longitude, ingredient_lot(count)")
+    .select("id, farm_code, name, owner_name, district, state, area_hectares, certification, latitude, longitude, created_at, ingredient_lot(count)")
     .order("farm_code");
   if (error) throw new Error(error.message);
   return data.map(({ ingredient_lot, ...f }) => ({ ...f, lots: ingredient_lot[0]?.count ?? 0 }));
@@ -51,7 +51,7 @@ export async function getSupplier(id: string) {
 export async function listIngredients() {
   const sb = await createClient();
   const { data, error } = await sb.from("ingredient")
-    .select("id, ingredient_code, name, category, unit, is_allergen, allergen_note, storage_condition, ingredient_lot(count)")
+    .select("id, ingredient_code, name, category, unit, is_allergen, allergen_note, storage_condition, created_at, ingredient_lot(count)")
     .order("ingredient_code");
   if (error) throw new Error(error.message);
   return data.map(({ ingredient_lot, ...i }) => ({ ...i, lots: ingredient_lot[0]?.count ?? 0 }));
@@ -76,7 +76,7 @@ export async function getIngredient(id: string) {
 export async function listProducts() {
   const sb = await createClient();
   const [{ data, error }, { data: stock }] = await Promise.all([
-    sb.from("product").select("id, sku, name, category, net_quantity, net_unit, shelf_life_days, storage_condition, min_stock_units, is_active").order("sku"),
+    sb.from("product").select("id, sku, name, category, net_quantity, net_unit, shelf_life_days, storage_condition, min_stock_units, is_active, created_at").order("sku"),
     sb.rpc("inventory_by_product"),
   ]);
   if (error) throw new Error(error.message);
@@ -100,9 +100,13 @@ export async function getProduct(id: string) {
 
 export async function listWarehouses() {
   const sb = await createClient();
-  const { data, error } = await sb.from("v_warehouse_inventory_summary").select("*").order("warehouse_code");
+  const [{ data, error }, { data: meta }] = await Promise.all([
+    sb.from("v_warehouse_inventory_summary").select("*").order("warehouse_code"),
+    sb.from("warehouse").select("id, created_at"),
+  ]);
   if (error) throw new Error(error.message);
-  return data;
+  const createdById = new Map((meta ?? []).map((w) => [w.id, w.created_at]));
+  return data.map((w) => ({ ...w, created_at: w.warehouse_id ? createdById.get(w.warehouse_id) ?? null : null }));
 }
 
 export async function getWarehouse(id: string) {
@@ -121,7 +125,7 @@ export async function getWarehouse(id: string) {
 
 export async function listRetailers() {
   const sb = await createClient();
-  const { data, error } = await sb.from("retailer").select("id, retailer_code, name, retailer_type, city, contact_email, phone, shipment(count)").order("retailer_code");
+  const { data, error } = await sb.from("retailer").select("id, retailer_code, name, retailer_type, city, contact_email, phone, created_at, shipment(count)").order("retailer_code");
   if (error) throw new Error(error.message);
   return data.map(({ shipment, ...r }) => ({ ...r, shipments: shipment[0]?.count ?? 0 }));
 }

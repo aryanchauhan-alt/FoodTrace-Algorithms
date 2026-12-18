@@ -29,6 +29,7 @@ export const NAV: NavGroup[] = [
       { href: "/app/trace", label: "Trace", icon: "Network", roles: [...INTERNAL_ROLES, "supplier"] },
       { href: "/app/risk", label: "Risk radar", icon: "Radar", roles: ["super_admin", "quality_inspector", "manufacturer", "supplier"] },
       { href: "/app/recalls", label: "Recalls", icon: "ShieldAlert", roles: "all" },
+      { href: "/app/algorithms", label: "Algorithms Lab", icon: "Cpu", roles: "all" },
       { href: "/app/supply-chain-3d", label: "3D world", icon: "Globe", roles: INTERNAL_ROLES },
     ],
   },

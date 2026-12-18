@@ -140,9 +140,12 @@ export async function getQualityTest(id: string) {
   return { test, recalls: recalls ?? [] };
 }
 
-export async function getQualityByType() {
+export async function getQualityByType(from?: string, to?: string) {
   const sb = await createClient();
-  const { data } = await sb.from("quality_test").select("test_type, result").neq("result", "pending");
+  let q = sb.from("quality_test").select("test_type, result").neq("result", "pending");
+  if (from) q = q.gte("tested_at", from);
+  if (to) q = q.lte("tested_at", `${to}T23:59:59Z`);
+  const { data } = await q;
   const m = new Map<string, { tests: number; fails: number }>();
   for (const t of data ?? []) {
     const v = m.get(t.test_type) ?? { tests: 0, fails: 0 };

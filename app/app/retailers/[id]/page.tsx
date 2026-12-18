@@ -3,11 +3,12 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { DetailSkeleton } from "@/components/data/detail-skeleton";
 import { KeyValues, MiniStat, Section } from "@/components/data/section";
-import { SimpleTable } from "@/components/data/simple-table";
-import { Code } from "@/components/data/status-badge";
+import { DateSimpleTable } from "@/components/data/date-simple-table";
+import { Code, StatusBadge } from "@/components/data/status-badge";
+import { TL } from "@/components/data/tl";
 import { MasterActions } from "@/features/master/detail-actions";
-import { shipmentColumns } from "@/features/shipments/shipment-columns";
-import { fmtInt, fmtPct, humanize } from "@/lib/format";
+import { fmtDateTime, fmtInt, fmtPct, humanize } from "@/lib/format";
+import { href } from "@/lib/links";
 import { getRetailer } from "@/services/master";
 
 export const metadata: Metadata = { title: "Retailer" };
@@ -38,7 +39,44 @@ async function Detail({ params }: { params: PageProps<"/app/retailers/[id]">["pa
           ]} />
         </Section>
         <Section title="Shipments received" className="lg:col-span-2" bodyClassName="p-0">
-          <SimpleTable caption="Shipments" rows={shipments} rowKey={(s) => s.id!} columns={shipmentColumns({ origin: true })} />
+          <DateSimpleTable
+            caption="Shipments"
+            empty="No shipments"
+            dateFields={[
+              { key: "primary", label: "Dispatched" },
+              { key: "secondary", label: "Delivered" },
+            ]}
+            headers={[
+              { label: "Shipment" },
+              { label: "From" },
+              { label: "Dispatched" },
+              { label: "Units" },
+              { label: "Cold chain" },
+              { label: "Status" },
+            ]}
+            rows={shipments.map((s) => ({
+              id: s.id!,
+              date: s.dispatched_at ?? s.planned_dispatch_at,
+              secondaryDate: s.delivered_at,
+              tr: (
+                <tr key={s.id!} className="border-b border-border/70 last:border-0">
+                  <td className="px-4 py-2.5 whitespace-nowrap"><TL href={href.shipment(s.id!)}><Code>{s.shipment_code}</Code></TL></td>
+                  <td className="px-4 py-2.5 whitespace-nowrap"><TL href={href.warehouse(s.warehouse_id!)}>{s.warehouse_name}</TL></td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{fmtDateTime(s.dispatched_at ?? s.planned_dispatch_at)}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{fmtInt(s.units)}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">
+                    {s.is_refrigerated ? (s.has_temperature_excursion ? <StatusBadge status="excursion" tone="critical" /> : `${s.min_temp_c}–${s.max_temp_c} °C`) : "—"}
+                  </td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">
+                    <span className="inline-flex gap-1.5">
+                      <StatusBadge status={s.status} />
+                      {s.is_late && s.status === "delivered" && <StatusBadge status="late" tone="warning" />}
+                    </span>
+                  </td>
+                </tr>
+              ),
+            }))}
+          />
         </Section>
       </div>
     </>

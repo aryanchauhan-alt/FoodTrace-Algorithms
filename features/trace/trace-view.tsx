@@ -33,11 +33,12 @@ const plural = (w: string, n: number) => (n === 1 ? w : w.endsWith("ch") ? `${w}
 
 function TraceCard({ data }: NodeProps<Node<FlowData>>) {
   const m = META[data.kind];
-  const bad = data.status && BAD.has(data.status);
+  const bad = Boolean(data.tainted || (data.status && BAD.has(data.status)));
   return (
     <div className={cn("w-[200px] rounded-xl border bg-card px-3 py-2.5 shadow-sm transition-shadow hover:shadow-md",
-      data.focus ? "border-primary ring-4 ring-primary/20" : bad ? "border-critical/60" : "border-border")}>
-      <Handle type="target" position={Position.Left} className="!size-2 !border-0 !bg-border" />
+      data.focus ? (bad ? "border-critical ring-4 ring-critical/25" : "border-primary ring-4 ring-primary/20") : bad ? "border-critical/70" : "border-border")}>
+      <Handle id="tl" type="target" position={Position.Left} className="!size-2 !border-0 !bg-border" />
+      <Handle id="sl" type="source" position={Position.Left} className="!size-2 !border-0 !bg-transparent" />
       <div className="flex items-center gap-2">
         <span className="grid size-7 shrink-0 place-items-center rounded-lg text-white" style={{ background: bad ? "#c94c45" : m.color }}><m.icon className="size-3.5" /></span>
         <div className="min-w-0">
@@ -52,7 +53,8 @@ function TraceCard({ data }: NodeProps<Node<FlowData>>) {
           {data.date && <span>{fmtDate(data.date)}</span>}
         </div>
       )}
-      <Handle type="source" position={Position.Right} className="!size-2 !border-0 !bg-border" />
+      <Handle id="tr" type="target" position={Position.Right} className="!size-2 !border-0 !bg-transparent" />
+      <Handle id="sr" type="source" position={Position.Right} className="!size-2 !border-0 !bg-border" />
     </div>
   );
 }
@@ -61,11 +63,15 @@ const nodeTypes = { trace: TraceCard };
 function layout(g: TraceGraph): { nodes: Node<FlowData>[]; edges: Edge[] } {
   const cols = new Map<number, TraceNode[]>();
   for (const n of g.nodes) {
-    const c = n.kind === "test" ? (g.nodes.some((x) => x.kind === "batch") ? 3.5 : 3) : META[n.kind].col;
+    let c = META[n.kind].col;
+    if (n.kind === "test") {
+      const isFinishedTest = g.edges.some((e) => (e.from === n.id && e.to.startsWith("fl:")) || (e.to === n.id && e.from.startsWith("fl:")));
+      c = isFinishedTest ? 3.5 : 2.5;
+    }
     cols.set(c, [...(cols.get(c) ?? []), n]);
   }
   // long columns wrap into sub-columns of at most PER cards so the graph stays readable when fitted
-  const PER = 8, COL_W = 250;
+  const PER = 8, COL_W = 260;
   const nodes: Node<FlowData>[] = [];
   let x = 0;
   for (const c of [...cols.keys()].sort((a, b) => a - b)) {
@@ -75,18 +81,32 @@ function layout(g: TraceGraph): { nodes: Node<FlowData>[]; edges: Edge[] } {
     list.forEach((n, i) => {
       const sc = Math.floor(i / PER), row = i % PER, inCol = Math.min(PER, list.length - sc * PER);
       nodes.push({ id: n.id, type: "trace", data: n as FlowData,
-                   position: { x: x + sc * 225, y: (row - (inCol - 1) / 2) * 112 + (sc % 2) * 40 } });
+                   position: { x: x + sc * 230, y: (row - (inCol - 1) / 2) * 112 + (sc % 2) * 40 } });
     });
-    x += COL_W + (sub - 1) * 225 + 30;
+    x += COL_W + (sub - 1) * 230 + 30;
   }
+  const byId = new Map(nodes.map((n) => [n.id, n]));
   const edges: Edge[] = g.edges.map((e) => {
-    const target = g.nodes.find((n) => n.id === e.to);
-    const bad = target?.status && BAD.has(target.status);
+    const src = byId.get(e.from);
+    const dst = byId.get(e.to);
+    const bad = Boolean(e.tainted);
+
+    const stroke = bad ? "#c94c45" : "#4f7a62";
+    const rightToLeft = Boolean(src && dst && src.position.x > dst.position.x);
     return {
-      id: `${e.from}>${e.to}`, source: e.from, target: e.to, label: e.label, animated: true,
-      style: { stroke: bad ? "#c94c45" : "#7b9a86", strokeWidth: 1.6 },
-      labelStyle: { fontSize: 10, fill: "#5f655e" }, labelBgStyle: { fill: "#fcfbf7" },
-      markerEnd: { type: MarkerType.ArrowClosed, color: bad ? "#c94c45" : "#7b9a86", width: 16, height: 16 },
+      id: `${e.from}>${e.to}`,
+      source: e.from,
+      target: e.to,
+      sourceHandle: rightToLeft ? "sl" : "sr",
+      targetHandle: rightToLeft ? "tr" : "tl",
+      label: e.label,
+      animated: true,
+      style: { stroke, strokeWidth: bad ? 2.4 : 1.7 },
+      labelStyle: { fontSize: 10, fontWeight: bad ? 600 : 500, fill: bad ? "#c94c45" : "var(--muted-foreground)" },
+      labelBgStyle: { fill: "var(--card)", fillOpacity: 0.92 },
+      labelBgPadding: [4, 2],
+      labelBgBorderRadius: 4,
+      markerEnd: { type: MarkerType.ArrowClosed, color: stroke, width: 16, height: 16 },
     };
   });
   return { nodes, edges };
@@ -105,7 +125,9 @@ export function TraceView({ graph }: { graph: TraceGraph }) {
     <div className="grid gap-4">
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.14em] text-primary uppercase">{graph.direction === "forward" ? "Forward trace" : graph.direction === "backward" ? "Backward trace" : "Full trace"}</p>
+          <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-primary uppercase">
+            <span>{graph.direction === "forward" ? "Forward trace (→ Downstream)" : graph.direction === "backward" ? "← Backward trace (Upstream root cause)" : "Full trace (← Upstream & Downstream →)"}</span>
+          </p>
           <h2 className="font-heading text-2xl">{graph.title}</h2>
           <p className="text-sm text-muted-foreground">{graph.subtitle}</p>
         </div>
@@ -128,11 +150,15 @@ export function TraceView({ graph }: { graph: TraceGraph }) {
                        nodesConnectable={false} proOptions={{ hideAttribution: true }}
                        onNodeClick={(_e, n) => { const h = (n.data as FlowData).href; if (h) router.push(h); }}>
               <Background gap={22} color="#dfe3d6" />
-              <MiniMap pannable zoomable nodeColor={(n) => META[(n.data as FlowData).kind].color} className="!rounded-lg !border !border-border" />
+              <MiniMap pannable zoomable nodeColor={(n) => { const d = n.data as FlowData; return (d.tainted || (d.status && BAD.has(d.status))) ? "#c94c45" : META[d.kind].color; }} className="!rounded-lg !border !border-border" />
               <Controls showInteractive={false} />
             </ReactFlow>
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">Starts at the source — drag right along the chain (or use the minimap), scroll to zoom, click a card to open its record. Red edges lead to quarantined, held, recalled or failed records.</p>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {graph.direction === "backward"
+              ? "Arrows point backward (←) from the finished pack to its batch, raw ingredient lots, suppliers, and farms. Passing lab tests stay green; failed tests and quarantined/held paths glow red."
+              : "Arrows point forward (→) from the raw ingredient lot through production batches, finished packs, warehouses, and shops. Red paths mark failed tests and quarantined/held/recalled records."}
+          </p>
         </TabsContent>
         <TabsContent value="timeline">
           <ol className="relative ml-3 border-l-2 border-border py-2">

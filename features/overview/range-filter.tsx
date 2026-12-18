@@ -1,33 +1,52 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
-import { motion } from "motion/react";
-import { cn } from "@/lib/utils";
+import { useCallback, useMemo } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { DateFilterBar } from "@/components/data/date-filter";
+import {
+  parseDateRangeParams,
+  type DatePresetKey,
+  type DateRangeValue,
+} from "@/lib/date-filter";
 
-const OPTIONS = [
-  { key: "30d", label: "30 days" }, { key: "90d", label: "90 days" },
-  { key: "180d", label: "6 months" }, { key: "365d", label: "12 months" },
-];
+const OVERVIEW_PRESETS: Exclude<DatePresetKey, "custom">[] = ["all", "today", "7d", "30d", "90d", "180d", "365d"];
 
-export function RangeFilter() {
+export function RangeFilter({ defaultPreset = "90d" }: { defaultPreset?: Exclude<DatePresetKey, "custom"> }) {
   const params = useSearchParams();
   const pathname = usePathname();
-  const current = params.get("range") ?? "90d";
-  return (
-    <nav aria-label="Date range" className="inline-flex rounded-lg border border-border bg-card p-0.5">
-      {OPTIONS.map((o) => {
-        const active = o.key === current;
-        return (
-          <Link key={o.key} href={`${pathname}?range=${o.key}`} scroll={false} aria-current={active ? "true" : undefined}
-                className={cn("relative rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
-                  active ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground")}>
-            {active && <motion.span layoutId="range-pill" className="absolute inset-0 rounded-md bg-primary"
-                                    transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
-            <span className="relative">{o.label}</span>
-          </Link>
-        );
-      })}
-    </nav>
+  const router = useRouter();
+
+  const value = useMemo(
+    () =>
+      parseDateRangeParams(
+        {
+          range: params.get("range"),
+          from: params.get("from"),
+          to: params.get("to"),
+        },
+        defaultPreset,
+      ),
+    [params, defaultPreset],
   );
+
+  const handleChange = useCallback(
+    (next: DateRangeValue) => {
+      const nextParams = new URLSearchParams(params.toString());
+      nextParams.set("range", next.preset);
+      if (next.preset === "custom") {
+        if (next.from) nextParams.set("from", next.from);
+        else nextParams.delete("from");
+        if (next.to) nextParams.set("to", next.to);
+        else nextParams.delete("to");
+      } else {
+        nextParams.delete("from");
+        nextParams.delete("to");
+      }
+      const qs = nextParams.toString();
+      router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [params, pathname, router],
+  );
+
+  return <DateFilterBar value={value} onChange={handleChange} quickPresets={OVERVIEW_PRESETS} compact />;
 }

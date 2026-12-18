@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { AlertOctagon, BadgeCheck, CalendarClock, Clock, Factory, Leaf, MapPin, ShieldAlert, Sprout, Truck, PackageCheck, FlaskConical } from "lucide-react";
+import { AlertOctagon, BadgeCheck, CalendarClock, Clock, Factory, KeyRound, Leaf, MapPin, ShieldAlert, Sprout, Truck, PackageCheck, FlaskConical } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
+import { buildMerklePassport } from "@/lib/algorithms/crypto-merkle";
 import { fmtDate, humanize } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { Passport } from "@/features/passport/data";
@@ -19,6 +20,16 @@ const STAGE_ICON: Record<string, React.ElementType> = {
 
 export function PassportView({ p }: { p: Passport }) {
   const s = STATUS[p.status];
+  const proof = buildMerklePassport([
+    { label: "Finished Lot", value: p.lot_code },
+    { label: "Product", value: `${p.product_name} (${p.sku})` },
+    { label: "Factory", value: `${p.manufactured_at}, ${p.manufactured_city}` },
+    { label: "Dates", value: `${p.production_date} -> ${p.expiry_date}` },
+    ...p.ingredient_origins.map((o) => ({
+      label: `Origin: ${o.ingredient}`,
+      value: `${o.district}, ${o.state} (${o.certification})`,
+    })),
+  ], 128);
   return (
     <div className="min-h-svh bg-background">
       <header className="mx-auto flex max-w-2xl items-center justify-between px-5 py-5">
@@ -97,6 +108,22 @@ export function PassportView({ p }: { p: Passport }) {
               );
             })}
           </ol>
+        </section>
+
+        <section className="mt-8 rounded-2xl border border-border bg-card p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 font-heading text-base text-primary">
+              <KeyRound className="size-4" aria-hidden="true" /> Cryptographic Merkle + RSA-CRT Proof
+            </h2>
+            <span className="rounded-full bg-primary/15 px-2.5 py-0.5 font-mono text-[11px] font-medium text-primary">
+              {proof.verified ? "RSA-CRT Verified" : "Invalid"} · {proof.leaves.length} claims
+            </span>
+          </div>
+          <dl className="mt-3 grid gap-1.5 font-mono text-[11px] text-muted-foreground">
+            <div className="flex justify-between gap-3"><dt>Merkle Root (SHA-256)</dt><dd className="truncate text-foreground">{proof.root}</dd></div>
+            <div className="flex justify-between gap-3"><dt>RSA-CRT Signature</dt><dd className="truncate text-foreground">0x{proof.signatureHex}</dd></div>
+            <div className="flex justify-between gap-3"><dt>Inclusion Proof Depth</dt><dd className="text-foreground">{proof.sampleProof.steps.length} hashes · O(log n)</dd></div>
+          </dl>
         </section>
 
         <p className="mt-6 rounded-xl bg-muted/60 p-4 text-xs leading-relaxed text-muted-foreground">

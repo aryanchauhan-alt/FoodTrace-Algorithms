@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { subDays } from "date-fns";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { IfRole } from "@/components/app-shell/if-role";
 import { RankBars, TimeBars } from "@/components/charts/bar-charts";
@@ -8,18 +7,25 @@ import { STATUS } from "@/lib/chart-colors";
 import { RateLine } from "@/components/charts/line-chart";
 import { MiniStat, Section, SkeletonBlock, TableSkeleton } from "@/components/data/section";
 import { QualityTable } from "@/features/operations/tables";
+import { RangeFilter } from "@/features/overview/range-filter";
 import { RecordTestButton } from "@/features/quality/test-forms";
+import { formatDateRangeLabel, parseDateRangeParams } from "@/lib/date-filter";
 import { fmtInt, fmtPct, humanize, isoDay } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { getQualityByType, listQualityTests, listTestSubjects } from "@/services/operations";
 
 export const metadata: Metadata = { title: "Quality assurance" };
 
-async function Analytics() {
+async function Analytics({ searchParams }: { searchParams: PageProps<"/app/quality">["searchParams"] }) {
+  const { range, from: qFrom, to: qTo } = await searchParams;
+  const filter = parseDateRangeParams({ range, from: qFrom, to: qTo }, "180d");
+  const from = filter.from || "2020-01-01";
+  const to = filter.to || isoDay(new Date());
+
   const sb = await createClient();
   const [{ data: trend }, byType] = await Promise.all([
-    sb.rpc("dashboard_quality_trend", { p_from: isoDay(subDays(new Date(), 240)) }),
-    getQualityByType(),
+    sb.rpc("dashboard_quality_trend", { p_from: from, p_to: to }),
+    getQualityByType(filter.from || undefined, filter.to || undefined),
   ]);
   const rows = (trend ?? []).map((t) => ({
     period: t.period, passed: Number(t.tests) - Number(t.failures), ingredient: Number(t.ingredient_failures), finished: Number(t.finished_failures),
@@ -30,7 +36,7 @@ async function Analytics() {
   return (
     <>
       <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <MiniStat label="Completed inspections (8 mo)" value={fmtInt(tests)} />
+        <MiniStat label={`Completed (${formatDateRangeLabel(filter)})`} value={fmtInt(tests)} />
         <MiniStat label="Failures" value={fmtInt(fails)} tone={fails ? "critical" : "good"} />
         <MiniStat label="Failure rate" value={tests ? fmtPct((100 * fails) / tests) : "—"} />
         <MiniStat label="Ingredient vs finished failures" value={`${fmtInt(rows.reduce((a, r) => a + r.ingredient, 0))} / ${fmtInt(rows.reduce((a, r) => a + r.finished, 0))}`} />
@@ -61,13 +67,18 @@ async function RecordAction() {
   return <RecordTestButton ingredientLots={s.ingredientLots} finishedLots={s.finishedLots} />;
 }
 
-export default function Page() {
+export default function Page({ searchParams }: PageProps<"/app/quality">) {
   return (
     <>
       <PageHeader title="Quality assurance" description="Laboratory and line inspections. A failed result puts the tested lot on hold automatically."
                   crumbs={[{ label: "Quality assurance" }]}
-                  actions={<Suspense fallback={null}><IfRole roles={["super_admin", "quality_inspector"]}><RecordAction /></IfRole></Suspense>} />
-      <Suspense fallback={<SkeletonBlock className="mb-6 h-96" />}><Analytics /></Suspense>
+                  actions={
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Suspense fallback={null}><RangeFilter defaultPreset="180d" /></Suspense>
+                      <Suspense fallback={null}><IfRole roles={["super_admin", "quality_inspector"]}><RecordAction /></IfRole></Suspense>
+                    </div>
+                  } />
+      <Suspense fallback={<SkeletonBlock className="mb-6 h-96" />}><Analytics searchParams={searchParams} /></Suspense>
       <Suspense fallback={<TableSkeleton />}><Rows /></Suspense>
     </>
   );

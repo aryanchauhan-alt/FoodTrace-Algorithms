@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import {
-  Boxes, ChevronDown, ClipboardCheck, Factory, FlaskConical, LayoutDashboard, Leaf, Network, Package, Radar, ScanLine,
+  Boxes, ChevronDown, ClipboardCheck, Cpu, Factory, FlaskConical, LayoutDashboard, Leaf, Network, Package, Radar, ScanLine,
   Settings, ShieldAlert, Sparkles, Sprout, Store, Truck, Warehouse, Wheat, Box, Globe,
   type LucideIcon,
 } from "lucide-react";
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
   LayoutDashboard, Settings, Sprout, Leaf, Wheat, Boxes, Factory, Package, Box, ClipboardCheck,
-  FlaskConical, Warehouse, Truck, Store, Network, ShieldAlert, Globe, Sparkles, ScanLine, Radar,
+  FlaskConical, Warehouse, Truck, Store, Network, ShieldAlert, Globe, Sparkles, ScanLine, Radar, Cpu,
 };
 
 export function isActive(pathname: string, href: string) {

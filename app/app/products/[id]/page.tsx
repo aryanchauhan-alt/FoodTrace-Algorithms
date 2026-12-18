@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { DetailSkeleton } from "@/components/data/detail-skeleton";
 import { KeyValues, MiniStat, Section } from "@/components/data/section";
+import { DateSimpleTable } from "@/components/data/date-simple-table";
 import { SimpleTable } from "@/components/data/simple-table";
 import { Code, StatusBadge } from "@/components/data/status-badge";
 import { TL } from "@/components/data/tl";
@@ -51,16 +52,39 @@ async function Detail({ params }: { params: PageProps<"/app/products/[id]">["par
         </Section>
       </div>
       <Section title="Production history" className="mt-6" bodyClassName="p-0">
-        <SimpleTable caption="Batches" rows={batches} rowKey={(b) => b.id!} empty="No batches visible"
-          columns={[
-            { header: "Batch", cell: (b) => <TL href={href.batch(b.id!)}><Code>{b.batch_code}</Code></TL> },
-            { header: "Factory", cell: (b) => b.factory_name },
-            { header: "Started", cell: (b) => fmtDate(b.started_at) },
-            { header: "Planned", cell: (b) => fmtInt(b.planned_units) },
-            { header: "Produced", cell: (b) => fmtInt(b.produced_units) },
-            { header: "Yield", cell: (b) => `${fmtNum(b.yield_pct)}%` },
-            { header: "Status", cell: (b) => <StatusBadge status={b.status} /> },
-          ]} />
+        <DateSimpleTable
+          caption="Batches"
+          empty="No batches visible"
+          dateFields={[
+            { key: "primary", label: "Started" },
+            { key: "secondary", label: "Completed" },
+          ]}
+          headers={[
+            { label: "Batch" },
+            { label: "Factory" },
+            { label: "Started" },
+            { label: "Planned" },
+            { label: "Produced" },
+            { label: "Yield" },
+            { label: "Status" },
+          ]}
+          rows={batches.map((b) => ({
+            id: b.id!,
+            date: b.started_at,
+            secondaryDate: b.completed_at,
+            tr: (
+              <tr key={b.id!} className="border-b border-border/70 last:border-0">
+                <td className="px-4 py-2.5 whitespace-nowrap"><TL href={href.batch(b.id!)}><Code>{b.batch_code}</Code></TL></td>
+                <td className="px-4 py-2.5 whitespace-nowrap">{b.factory_name}</td>
+                <td className="px-4 py-2.5 whitespace-nowrap">{fmtDate(b.started_at)}</td>
+                <td className="px-4 py-2.5 whitespace-nowrap">{fmtInt(b.planned_units)}</td>
+                <td className="px-4 py-2.5 whitespace-nowrap">{fmtInt(b.produced_units)}</td>
+                <td className="px-4 py-2.5 whitespace-nowrap">{fmtNum(b.yield_pct)}%</td>
+                <td className="px-4 py-2.5 whitespace-nowrap"><StatusBadge status={b.status} /></td>
+              </tr>
+            ),
+          }))}
+        />
       </Section>
     </>
   );

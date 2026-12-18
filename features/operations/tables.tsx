@@ -45,7 +45,27 @@ const ilCols = ilH.columns([
 ]);
 export function IngredientLotsTable({ rows }: { rows: Row<typeof listIngredientLots>[] }) {
   const { filtered, control } = useStatusFilter(rows, (r) => r.status);
-  return <DataTable caption="Ingredient lots" data={filtered} columns={ilCols} toolbar={control} searchPlaceholder="Search lot, ingredient, supplier, farm…" onRowHref={(r) => href.ingredientLot(r.id)} />;
+  return (
+    <DataTable
+      caption="Ingredient lots"
+      data={filtered}
+      columns={ilCols}
+      toolbar={control}
+      dateFilter={{
+        defaultField: "received",
+        fields: [
+          { key: "received", label: "Received / due" },
+          { key: "harvest", label: "Harvested" },
+          { key: "promised", label: "Promised" },
+          { key: "expiry", label: "Expiry" },
+        ],
+        getDate: (r, f) =>
+          f === "harvest" ? r.harvest_date : f === "promised" ? r.promised_date : f === "expiry" ? r.expiry_date : (r.received_date ?? r.promised_date),
+      }}
+      searchPlaceholder="Search lot, ingredient, supplier, farm…"
+      onRowHref={(r) => href.ingredientLot(r.id)}
+    />
+  );
 }
 
 /* production batches */
@@ -63,7 +83,24 @@ const bCols = bH.columns([
 ]);
 export function BatchesTable({ rows }: { rows: Row<typeof listBatches>[] }) {
   const { filtered, control } = useStatusFilter(rows, (r) => r.status);
-  return <DataTable caption="Production batches" data={filtered} columns={bCols} toolbar={control} searchPlaceholder="Search batch, product, factory…" onRowHref={(r) => href.batch(r.id!)} />;
+  return (
+    <DataTable
+      caption="Production batches"
+      data={filtered}
+      columns={bCols}
+      toolbar={control}
+      dateFilter={{
+        defaultField: "started",
+        fields: [
+          { key: "started", label: "Started" },
+          { key: "completed", label: "Completed" },
+        ],
+        getDate: (r, f) => (f === "completed" ? r.completed_at : r.started_at),
+      }}
+      searchPlaceholder="Search batch, product, factory…"
+      onRowHref={(r) => href.batch(r.id!)}
+    />
+  );
 }
 
 /* finished lots */
@@ -83,7 +120,24 @@ const flCols = flH.columns([
 ]);
 export function FinishedLotsTable({ rows }: { rows: Row<typeof listFinishedLots>[] }) {
   const { filtered, control } = useStatusFilter(rows, (r) => r.status);
-  return <DataTable caption="Finished lots" data={filtered} columns={flCols} toolbar={control} searchPlaceholder="Search lot, product, batch…" onRowHref={(r) => href.finishedLot(r.id)} />;
+  return (
+    <DataTable
+      caption="Finished lots"
+      data={filtered}
+      columns={flCols}
+      toolbar={control}
+      dateFilter={{
+        defaultField: "packaged",
+        fields: [
+          { key: "packaged", label: "Packaged" },
+          { key: "expiry", label: "Expiry" },
+        ],
+        getDate: (r, f) => (f === "expiry" ? r.expiry_date : r.packaged_on),
+      }}
+      searchPlaceholder="Search lot, product, batch…"
+      onRowHref={(r) => href.finishedLot(r.id)}
+    />
+  );
 }
 
 /* quality tests */
@@ -104,7 +158,17 @@ const qCols = qH.columns([
 ]);
 export function QualityTable({ rows }: { rows: Row<typeof listQualityTests>[] }) {
   const { filtered, control } = useStatusFilter(rows, (r) => r.result);
-  return <DataTable caption="Quality inspections" data={filtered} columns={qCols} toolbar={control} searchPlaceholder="Search test, lot, parameter, lab…" onRowHref={(r) => href.qualityTest(r.id)} />;
+  return (
+    <DataTable
+      caption="Quality inspections"
+      data={filtered}
+      columns={qCols}
+      toolbar={control}
+      dateFilter={{ getDate: (r) => r.tested_at }}
+      searchPlaceholder="Search test, lot, parameter, lab…"
+      onRowHref={(r) => href.qualityTest(r.id)}
+    />
+  );
 }
 
 /* inventory */
@@ -124,7 +188,24 @@ const invCols = invH.columns([
 ]);
 export function InventoryTable({ rows }: { rows: Row<typeof listInventory>[] }) {
   const { filtered, control } = useStatusFilter(rows, (r) => r.status);
-  return <DataTable caption="Inventory" data={filtered} columns={invCols} toolbar={control} pageSize={20} searchPlaceholder="Search lot, product, warehouse…" />;
+  return (
+    <DataTable
+      caption="Inventory"
+      data={filtered}
+      columns={invCols}
+      toolbar={control}
+      dateFilter={{
+        defaultField: "updated",
+        fields: [
+          { key: "updated", label: "Updated" },
+          { key: "expiry", label: "Expiry" },
+        ],
+        getDate: (r, f) => (f === "expiry" ? r.lot?.expiry_date : r.updated_at),
+      }}
+      pageSize={20}
+      searchPlaceholder="Search lot, product, warehouse…"
+    />
+  );
 }
 
 /* movements */
@@ -143,7 +224,17 @@ const mCols = mH.columns([
 ]);
 export function MovementsTable({ rows }: { rows: Row<typeof listMovements>[] }) {
   const { filtered, control } = useStatusFilter(rows, (r) => r.movement_type);
-  return <DataTable caption="Stock movement ledger" data={filtered} columns={mCols} toolbar={control} pageSize={20} searchPlaceholder="Search ledger…" />;
+  return (
+    <DataTable
+      caption="Stock movement ledger"
+      data={filtered}
+      columns={mCols}
+      toolbar={control}
+      dateFilter={{ getDate: (r) => r.moved_at }}
+      pageSize={20}
+      searchPlaceholder="Search ledger…"
+    />
+  );
 }
 
 /* shipments */
@@ -165,5 +256,24 @@ const sCols = sH.columns([
 ]);
 export function ShipmentsTable({ rows }: { rows: Row<typeof listShipments>[] }) {
   const { filtered, control } = useStatusFilter(rows, (r) => r.status);
-  return <DataTable caption="Shipments" data={filtered} columns={sCols} toolbar={control} searchPlaceholder="Search shipment, warehouse, retailer, carrier…" onRowHref={(r) => href.shipment(r.id!)} />;
+  return (
+    <DataTable
+      caption="Shipments"
+      data={filtered}
+      columns={sCols}
+      toolbar={control}
+      dateFilter={{
+        defaultField: "dispatch",
+        fields: [
+          { key: "dispatch", label: "Dispatched" },
+          { key: "planned", label: "Planned" },
+          { key: "delivered", label: "Delivered" },
+        ],
+        getDate: (r, f) =>
+          f === "planned" ? r.planned_dispatch_at : f === "delivered" ? r.delivered_at : (r.dispatched_at ?? r.planned_dispatch_at),
+      }}
+      searchPlaceholder="Search shipment, warehouse, retailer, carrier…"
+      onRowHref={(r) => href.shipment(r.id!)}
+    />
+  );
 }

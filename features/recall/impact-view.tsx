@@ -62,6 +62,7 @@ export function ImpactView({ impact, lot }: { impact: Impact; lot: { code: strin
           <span className="text-sage">{fmtInt(t.units_in_warehouses)} units can still be stopped in warehouses · {fmtInt(t.units_shipped)} units already shipped</span>
           <Link href={`/app/supply-chain-3d`} className="font-medium text-ivory underline-offset-4 hover:underline">See it spread in 3D →</Link>
           <Link href={`/app/trace?type=ingredient_lot&id=${lot.id}`} className="font-medium text-ivory underline-offset-4 hover:underline">Open trace graph →</Link>
+          <Link href={`/app/algorithms`} className="font-medium text-ivory underline-offset-4 hover:underline">Min-Cut &amp; flow optimization →</Link>
         </div>
       </motion.div>
 

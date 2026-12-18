@@ -14,7 +14,7 @@ export default async function Page() {
       <div className="w-full max-w-lg">
         <Logo className="text-sage [&_span]:text-ivory" />
         <h1 className="mt-8 font-heading text-4xl tracking-tight">Verify a product</h1>
-        <p className="mt-3 text-sm text-sage">Scan the QR code on the pack, or paste its code here.</p>
+        <p className="mt-3 text-sm text-sage">Scan with your camera, upload a QR code image, or paste the pack code here.</p>
         <div className="mt-6"><VerifyBox samples={samples} /></div>
       </div>
     </main>

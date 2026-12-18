@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { DetailSkeleton } from "@/components/data/detail-skeleton";
 import { KeyValues, MiniStat, Section } from "@/components/data/section";
-import { SimpleTable } from "@/components/data/simple-table";
+import { DateSimpleTable } from "@/components/data/date-simple-table";
 import { Code, StatusBadge } from "@/components/data/status-badge";
 import { TL } from "@/components/data/tl";
 import { MasterActions } from "@/features/master/detail-actions";
@@ -69,21 +69,49 @@ async function Detail({ params }: { params: PageProps<"/app/suppliers/[id]">["pa
         </div>
       </div>
       <Section title="Ingredient lots" description="Delivery and acceptance history" className="mt-6" bodyClassName="p-0">
-        <SimpleTable caption="Ingredient lots" rows={lots} rowKey={(l) => l.id}
-          columns={[
-            { header: "Lot", cell: (l) => <TL href={href.ingredientLot(l.id)}><Code>{l.lot_code}</Code></TL> },
-            { header: "Ingredient", cell: (l) => l.ingredient?.name },
-            { header: "Farm", cell: (l) => l.farm ? <TL href={href.farm(l.farm.id)}>{l.farm.name}</TL> : "—" },
-            { header: "Delivered to", cell: (l) => l.factory?.name },
-            { header: "Promised", cell: (l) => fmtDate(l.promised_date) },
-            { header: "Received", cell: (l) => {
-              if (!l.received_date) return <span className="text-muted-foreground">Awaiting</span>;
-              const late = differenceInCalendarDays(parseISO(l.received_date), parseISO(l.promised_date));
-              return <span>{fmtDate(l.received_date)}{late > 0 && <span className="ml-1.5 text-xs text-warning-foreground dark:text-warning">+{late} d late</span>}</span>;
-            } },
-            { header: "Ordered → received", cell: (l) => `${fmtQty(l.quantity_ordered)} → ${fmtQty(l.quantity_received, l.ingredient?.unit)}` },
-            { header: "Status", cell: (l) => <StatusBadge status={l.status} /> },
-          ]} />
+        <DateSimpleTable
+          caption="Ingredient lots"
+          dateFields={[
+            { key: "primary", label: "Received / promised" },
+            { key: "secondary", label: "Promised" },
+          ]}
+          headers={[
+            { label: "Lot" },
+            { label: "Ingredient" },
+            { label: "Farm" },
+            { label: "Delivered to" },
+            { label: "Promised" },
+            { label: "Received" },
+            { label: "Ordered → received" },
+            { label: "Status" },
+          ]}
+          rows={lots.map((l) => {
+            const late = l.received_date ? differenceInCalendarDays(parseISO(l.received_date), parseISO(l.promised_date)) : 0;
+            return {
+              id: l.id,
+              date: l.received_date ?? l.promised_date,
+              secondaryDate: l.promised_date,
+              tr: (
+                <tr key={l.id} className="border-b border-border/70 last:border-0">
+                  <td className="px-4 py-2.5 whitespace-nowrap"><TL href={href.ingredientLot(l.id)}><Code>{l.lot_code}</Code></TL></td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{l.ingredient?.name}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{l.farm ? <TL href={href.farm(l.farm.id)}>{l.farm.name}</TL> : "—"}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{l.factory?.name}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{fmtDate(l.promised_date)}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">
+                    {!l.received_date ? (
+                      <span className="text-muted-foreground">Awaiting</span>
+                    ) : (
+                      <span>{fmtDate(l.received_date)}{late > 0 && <span className="ml-1.5 text-xs text-warning-foreground dark:text-warning">+{late} d late</span>}</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-2.5 whitespace-nowrap">{fmtQty(l.quantity_ordered)} → {fmtQty(l.quantity_received, l.ingredient?.unit)}</td>
+                  <td className="px-4 py-2.5 whitespace-nowrap"><StatusBadge status={l.status} /></td>
+                </tr>
+              ),
+            };
+          })}
+        />
       </Section>
     </>
   );

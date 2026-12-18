@@ -22,6 +22,8 @@ import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown, Search }
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { EmptyState } from "@/components/data/empty-state";
+import { DateFilterBar, type DateFieldOption } from "@/components/data/date-filter";
+import { EMPTY_DATE_RANGE, formatDateRangeLabel, isDateFilterActive, isInDateRange, type DateRangeValue } from "@/lib/date-filter";
 import { cn } from "@/lib/utils";
 
 /** One feature registry for every FoodTrace table (module scope keeps row models stable). */
@@ -41,12 +43,19 @@ export type Columns<T extends RowData> = ColumnDef<TableFeats, T, any>[]; // esl
 
 export const columnHelper = <T extends RowData>() => createColumnHelper<TableFeats, T>();
 
+export type DateFilterConfig<T extends RowData> = {
+  getDate: (row: T, field: string) => string | Date | null | undefined;
+  fields?: DateFieldOption[];
+  defaultField?: string;
+};
+
 export function DataTable<T extends RowData>({
   data,
   columns,
   searchPlaceholder = "Search…",
   pageSize = 15,
   toolbar,
+  dateFilter,
   emptyTitle = "Nothing here yet",
   emptyDescription,
   onRowHref,
@@ -57,6 +66,7 @@ export function DataTable<T extends RowData>({
   searchPlaceholder?: string;
   pageSize?: number;
   toolbar?: React.ReactNode;
+  dateFilter?: DateFilterConfig<T>;
   emptyTitle?: string;
   emptyDescription?: string;
   onRowHref?: (row: T) => string;
@@ -66,12 +76,30 @@ export function DataTable<T extends RowData>({
   const [globalFilter, setGlobalFilter] = useState("");
   const [sorting, setSorting] = useState<{ id: string; desc: boolean }[]>([]);
   const [pagination, setPagination] = useState({ pageIndex: 0, pageSize });
+  const [dateRange, setDateRange] = useState<DateRangeValue>(EMPTY_DATE_RANGE);
+  const [dateField, setDateField] = useState(() => dateFilter?.defaultField ?? dateFilter?.fields?.[0]?.key ?? "default");
   const stableColumns = useMemo(() => columns, [columns]);
+
+  const activeDate = isDateFilterActive(dateRange);
+  const dateFilteredData = useMemo(() => {
+    if (!dateFilter || !activeDate) return data;
+    return data.filter((row) => isInDateRange(dateFilter.getDate(row, dateField), dateRange));
+  }, [data, dateFilter, activeDate, dateField, dateRange]);
+
+  const handleDateRangeChange = (next: DateRangeValue) => {
+    setDateRange(next);
+    setPagination((p) => ({ ...p, pageIndex: 0 }));
+  };
+
+  const handleDateFieldChange = (field: string) => {
+    setDateField(field);
+    setPagination((p) => ({ ...p, pageIndex: 0 }));
+  };
 
   const table = useTable({
     features: tableFeats,
     columns: stableColumns,
-    data,
+    data: dateFilteredData,
     state: { globalFilter, sorting, pagination },
     onGlobalFilterChange: (u) => {
       setGlobalFilter((prev) => (typeof u === "function" ? u(prev) : u) ?? "");
@@ -88,14 +116,27 @@ export function DataTable<T extends RowData>({
 
   return (
     <div className="rounded-xl border border-border bg-card">
-      <div className="flex flex-col gap-3 border-b border-border p-3 sm:flex-row sm:items-center sm:justify-between">
-        <label className="relative w-full sm:max-w-xs">
+      <div className="flex flex-col gap-3 border-b border-border p-3 xl:flex-row xl:items-center xl:justify-between">
+        <label className="relative w-full xl:max-w-xs">
           <span className="sr-only">{searchPlaceholder}</span>
           <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <Input value={globalFilter} onChange={(e) => table.setGlobalFilter(e.target.value)}
                  placeholder={searchPlaceholder} className="h-9 pl-8" />
         </label>
-        {toolbar && <div className="flex flex-wrap items-center gap-2">{toolbar}</div>}
+        {(dateFilter || toolbar) && (
+          <div className="flex flex-wrap items-center gap-2.5">
+            {dateFilter && (
+              <DateFilterBar
+                value={dateRange}
+                onChange={handleDateRangeChange}
+                dateFields={dateFilter.fields}
+                dateField={dateField}
+                onDateFieldChange={handleDateFieldChange}
+              />
+            )}
+            {toolbar}
+          </div>
+        )}
       </div>
 
       {data.length === 0 ? (
@@ -132,7 +173,32 @@ export function DataTable<T extends RowData>({
               </thead>
               <tbody>
                 {rows.length === 0 ? (
-                  <tr><td colSpan={stableColumns.length} className="px-3 py-10 text-center text-sm text-muted-foreground">No rows match “{globalFilter}”.</td></tr>
+                  <tr>
+                    <td colSpan={stableColumns.length} className="px-3 py-10 text-center text-sm text-muted-foreground">
+                      <div className="flex flex-col items-center gap-2">
+                        <span>
+                          {activeDate && globalFilter
+                            ? `No rows match “${globalFilter}” within ${formatDateRangeLabel(dateRange)}.`
+                            : activeDate
+                              ? `No records found for ${formatDateRangeLabel(dateRange)}.`
+                              : `No rows match “${globalFilter}”.`}
+                        </span>
+                        {(activeDate || globalFilter) && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              setDateRange(EMPTY_DATE_RANGE);
+                              table.setGlobalFilter("");
+                            }}
+                          >
+                            Reset filters
+                          </Button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
                 ) : rows.map((row) => {
                   const href = onRowHref?.(row.original);
                   return (
